@@ -15,7 +15,7 @@
     ">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/brand/favicon-32x32.png' | relative_url }}">
     {%- seo -%}
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.data.fingerprints.css }}">
     {%- feed_meta -%}
     <meta name="msvalidate.01" content="9D2874A5D676EC43B0EC7B3AD91AF39A" />
   </head>
@@ -70,6 +70,6 @@
       {% endif %}
     </main>
     {% include footer.html %}
-    <script src="{{ '/assets/js/consent.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/consent.js' | relative_url }}?v={{ site.data.fingerprints.js }}" defer></script>
   </body>
 </html>

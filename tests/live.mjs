@@ -4,15 +4,15 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 
+import { checkAssetUrls, versioned } from './assets.mjs';
+
 const origin = 'https://site.cacontology.projectvic.org';
 const read = path => readFileSync(path, 'utf8');
 const version = read('_config.yml').match(/^site_version: "([\d.]+)"$/m)[1];
-const key = process.env.GITHUB_SHA || Date.now();
 
 async function check(path, verify) {
   const url = new URL(path, origin);
   assert.equal(url.origin, origin);
-  url.searchParams.set('release', key);
   for (let attempt = 0; ; attempt++) {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
@@ -21,7 +21,7 @@ async function check(path, verify) {
       verify(Buffer.from(await response.arrayBuffer()));
       return;
     } catch (error) {
-      if (attempt === 4) throw error;
+      if (attempt === 7) throw error;
       await delay(2500 * (attempt + 1));
     }
   }
@@ -29,6 +29,7 @@ async function check(path, verify) {
 const isCurrent = bytes => {
   assert.ok(bytes.includes('class="version">v' + version + '</span>'), 'Waiting for v' + version);
   assert.ok(bytes.includes('id="main-content"'));
+  checkAssetUrls(bytes);
 };
 await check('/', isCurrent);
 const pages = new Set();
@@ -45,7 +46,8 @@ const assets = ['assets/css/main.css', 'assets/js/consent.js', 'assets/brand/Pro
   'assets/brand/favicon-32x32.png', 'assets/main.css', 'DEPLOYMENT.md'];
 for (const path of assets) {
   const file = readFileSync(path);
-  requests.push(() => check(path, bytes => assert.ok(bytes.equals(file), 'Unexpected live asset ' + path)));
+  requests.push(() => check(versioned.get(path) || path, bytes =>
+    assert.ok(bytes.equals(file), 'Unexpected live asset ' + path)));
 }
 const downloads = read('tests/downloads.sha256').trimEnd().split(/\r?\n/);
 for (const record of downloads) {
