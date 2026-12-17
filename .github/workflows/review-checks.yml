@@ -1,25 +1,20 @@
-name: Check public training resources
+name: Verify original brand assets
 on:
   push:
     branches: [release/training-site-3.2.0]
 permissions:
   contents: read
-  pages: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
+    timeout-minutes: 3
     steps:
-      - name: Verify public site, certificate and releases
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Check public assets and HTTPS
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{cname, https_enforced, certificate: .https_certificate.state}'
-          curl --fail --max-time 20 --silent --show-error -o /dev/null -w 'TLS result %{ssl_verify_result} HTTP %{http_code}\n' https://site.cacontology.projectvic.org/
-          gh api "repos/$GITHUB_REPOSITORY/releases" --jq 'map(.tag_name)'
-      - name: Check public Project VIC identity files
-        run: |
-          curl -fsSL https://www.projectvic.org/ | grep -Eo 'https://cdn[^" ]+\.(svg|png|ico)' | grep -iE 'ProjVIC|logo|icon' | sort -u | head -c 2800 || true
-      - name: Run the public aggregate in the agent lesson
-        run: |
-          curl --max-time 45 -fsSG -H 'Accept: application/sparql-results+json' --data-urlencode 'query=PREFIX cac: <https://cacontology.projectvic.org#> SELECT ?stepType (COUNT(DISTINCT ?case) AS ?investigations) WHERE { ?case a cac:CACInvestigation ; cac:hasStep ?step . ?step a ?stepType . } GROUP BY ?stepType ORDER BY DESC(?investigations) ?stepType LIMIT 5' https://caselinker.up.railway.app/sparql | jq -c '.results.bindings[] | [.stepType.value,.investigations.value]'
+          curl -sI http://site.cacontology.projectvic.org/ | grep -iE '^HTTP|^location:'
+          curl -fsSL 'https://cdn.prod.website-files.com/603bd9850e8442d1efe81a47/69617641195445d8fb86061f_ProjVICLogos-03.svg' -o lockup.svg
+          curl -fsSL 'https://cdn.prod.website-files.com/603bd9850e8442d1efe81a47/696179a350e6c626703489c5_favicon-32x32.png' -o mark.png
+          file lockup.svg mark.png
+          sha256sum lockup.svg mark.png
+          base64 -w 6000 lockup.svg | sed 's/^/LOCKUP:/'
+          base64 -w 6000 mark.png | sed 's/^/MARK:/'
