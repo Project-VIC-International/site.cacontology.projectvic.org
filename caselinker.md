@@ -20,7 +20,7 @@ On the CaseLinker home page, select a suggested question under **Ask the graph**
 - [Find Florida CyberTip cases]({{ app }}/analysis?q=Which+Florida+cases+started+with+a+CyberTip%2C+and+what+platforms+appear+in+them%3F). Which platforms do the published reports mention? Pick one result and check whether the text actually says a tip started the investigation.
 - [Compare agencies in Texas Snapchat cases]({{ app }}/analysis?q=Which+agencies+appear+most+often+in+Texas+cases+involving+Snapchat%3F). Which agencies appear most often? Check whether the source describes an agency leading the investigation or assisting another agency.
 
-On **Analysis**, check the question and select **Ask** if it has not run. CaseLinker translates the question into SPARQL, a query language for graphs. Look at the **Answer**, then open **Show passages** to check the evidence. If the passage only mentions a tip, leave the starting event unresolved. A missing result can also mean a detail was never published or extracted.
+On **Analysis**, check the question and select **Ask** if it has not run. CaseLinker translates the question into SPARQL, a query language for graphs. Read the query and any limit shown above the **Answer**. For example, the Florida question can return just the first 50 matches. Use **Show passages** when available. For a list of cases, copy one case ID into **Explore** and follow its source. If the passage only mentions a tip, leave the starting event unresolved. A missing result can also mean a detail was never published or extracted.
 
 ## Follow the source
 

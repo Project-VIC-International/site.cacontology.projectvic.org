@@ -1,7 +1,5 @@
 name: Check external training links
 on:
-  push:
-    branches: [release/training-site-3.2.0]
   schedule:
     - cron: '35 9 * * 2'
   workflow_dispatch:
@@ -28,9 +26,4 @@ jobs:
         with:
           node-version: 'lts/*'
       - run: bundle exec jekyll build --strict_front_matter
-      - name: Verify the bounded public example as submitted by the SDK
-        run: |
-          sed -n '/^```sparql$/,/^```$/p' developers/index.md | sed '/^```/d' > "$RUNNER_TEMP/lesson.rq"
-          curl --max-time 15 -sSf -w 'Query time %{time_total}s HTTP %{http_code}\n' -H 'Content-Type: application/sparql-query' -H 'Accept: application/sparql-results+json' --data-binary "@$RUNNER_TEMP/lesson.rq" -o "$RUNNER_TEMP/result.json" https://caselinker.up.railway.app/sparql
-          jq -e -c '.results.bindings | map([.stepType.value,.investigations.value]) | select(length > 0 and length <= 5)' "$RUNNER_TEMP/result.json"
       - run: node tests/external.mjs

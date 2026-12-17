@@ -37,10 +37,12 @@ chrome.stdio[4].setEncoding('utf8').on('data', chunk => {
     events.emit(packet.method || String(packet.id), packet);
   }
 });
-const wait = name => once(events, name, { signal: AbortSignal.timeout(15000) });
+const wait = (name, timeout = 20000) => once(events, name, { signal: AbortSignal.timeout(timeout) })
+  .catch(cause => { throw new Error('Timed out waiting for Chrome event ' + name, { cause }); });
 async function send(method, params = {}) {
   const id = ++seq;
-  const reply = wait(String(id));
+  // A fresh Chrome profile can take longer to start on a busy hosted runner.
+  const reply = wait(String(id), sessionId ? 20000 : 60000);
   chrome.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + '\0');
   const [{ error, result }] = await reply;
   assert.ok(!error, method + ': ' + error?.message);
@@ -54,9 +56,10 @@ async function evaluate(fn) {
   return result.value;
 }
 async function visit(path) {
-  const loaded = wait('Page.loadEventFired');
-  await send('Page.navigate', { url: origin + path });
-  await loaded;
+  await Promise.all([
+    wait('Page.loadEventFired'),
+    send('Page.navigate', { url: origin + path })
+  ]);
   assert.ok(await evaluate(() => document.querySelector('main h1') && document.styleSheets.length > 0),
     'Missing page or stylesheet at ' + path);
 }
