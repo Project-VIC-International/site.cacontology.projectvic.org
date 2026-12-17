@@ -13,7 +13,9 @@ GitHub Pages serves [site.cacontology.projectvic.org](https://site.cacontology.p
 
 After review, a push to `main` triggers validation and Pages deployment. Pull requests have read-only checks. Only a main-branch build packages the static site, with one day of retention, and the deployment waits for both exercise tests. A manual run from `main` also publishes. Do not check in `_site` or attach build archives to releases.
 
-Verify the live homepage, [sitemap](https://site.cacontology.projectvic.org/sitemap.xml), training paths, example downloads, release history and links to the reference. Confirm the deployed commit in the Pages environment. Create a GitHub release with a new tag targeting **that exact reviewed commit**, using the matching site changelog entry. This repository's tag is independent of the CAC-Ontology tag.
+After deployment, `node tests/live.mjs` checks the live sitemap, version on every listed page, assets and download checksums. This step retries while caches refresh. Also verify the live homepage, [sitemap](https://site.cacontology.projectvic.org/sitemap.xml), training paths, example downloads, release history and links to the reference. Confirm the deployed commit in the Pages environment. Create a GitHub release with a new tag targeting **that exact reviewed commit**, using the matching site changelog entry. This repository's tag is independent of the CAC-Ontology tag.
+
+The separate weekly [external link check](.github/workflows/links.yml) builds the site and checks public destinations. Inspect the log for automated requests that were refused or rate-limited. External checks can also be run with `node tests/external.mjs` against a production build.
 
 ## Troubleshooting
 
