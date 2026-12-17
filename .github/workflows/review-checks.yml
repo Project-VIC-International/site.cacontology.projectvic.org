@@ -1,0 +1,25 @@
+name: Check public training resources
+on:
+  push:
+    branches: [release/training-site-3.2.0]
+permissions:
+  contents: read
+  pages: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify public site, certificate and releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{cname, https_enforced, certificate: .https_certificate.state}'
+          curl --fail --max-time 20 --silent --show-error -o /dev/null -w 'TLS result %{ssl_verify_result} HTTP %{http_code}\n' https://site.cacontology.projectvic.org/
+          gh api "repos/$GITHUB_REPOSITORY/releases" --jq 'map(.tag_name)'
+      - name: Check public Project VIC identity files
+        run: |
+          curl -fsSL https://www.projectvic.org/ | grep -Eo 'https://cdn[^" ]+\.(svg|png|ico)' | grep -iE 'ProjVIC|logo|icon' | sort -u | head -c 2800 || true
+      - name: Run the public aggregate in the agent lesson
+        run: |
+          curl --max-time 45 -fsSG -H 'Accept: application/sparql-results+json' --data-urlencode 'query=PREFIX cac: <https://cacontology.projectvic.org#> SELECT ?stepType (COUNT(DISTINCT ?case) AS ?investigations) WHERE { ?case a cac:CACInvestigation ; cac:hasStep ?step . ?step a ?stepType . } GROUP BY ?stepType ORDER BY DESC(?investigations) ?stepType LIMIT 5' https://caselinker.up.railway.app/sparql | jq -c '.results.bindings[] | [.stepType.value,.investigations.value]'
