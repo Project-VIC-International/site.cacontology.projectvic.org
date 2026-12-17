@@ -1,101 +1,47 @@
 ---
 layout: default
 title: Resources
+description: Find CAC Ontology training, downloads, publications and software for your next task.
 permalink: /resources
 ---
 
+{% assign release = 'https://github.com/Project-VIC-International/CAC-Ontology/blob/v' | append: site.cac_ontology.version %}
+
 # Resources
 
-Comprehensive resources for working with CAC Ontology, including downloads, publications, presentations, and reference materials.
+## Quick access
 
-## Quick Access
+| I want to… | Start here |
+| --- | --- |
+| Teach a team | [Presentations]({{ '/resources/presentations' | relative_url }}) and the [overview slides]({{ site.cac_ontology.presentation_url }}) |
+| Work through a case | [Examples and gallery]({{ '/examples' | relative_url }}) |
+| Look up a concept | [Entities A–Z]({{ site.cac_ontology.namespace }}/entities-az.html) and [reference materials]({{ '/resources/reference' | relative_url }}) |
+| Use the release offline | [Downloads and validation]({{ '/resources/downloads' | relative_url }}) |
+| Build an application | [Libraries and tools]({{ '/resources/libraries' | relative_url }}) |
+| Cite the ontology | [Publications and citation guidance]({{ '/resources/publications' | relative_url }}) |
 
-- **[Downloads]({{ '/resources/downloads' | relative_url }})** - Ontology files and software
-- **[Presentations]({{ '/resources/presentations' | relative_url }})** - Including the [CAC Ontology Figma deck](https://www.figma.com/deck/sP6RILkazvPti5xx3DVqnl){:target="_blank" rel="noopener noreferrer"}
-- **[Libraries]({{ '/resources/libraries' | relative_url }})** - CASE/UCO SDK and other software libraries
-- **[Publications]({{ '/resources/publications' | relative_url }})** - Research papers and articles
-- **[Reference Materials]({{ '/resources/reference' | relative_url }})** - Documentation and guides
+## Examples and tutorials
+
+Start with the [introductory guide]({{ '/getting-started' | relative_url }}) or take one question through three roles. In the fictional missing-child case, [investigators reconstruct the timeline]({{ '/investigators' | relative_url }}), [ontologists identify the fields]({{ '/ontologists' | relative_url }}) and [developers query the graph]({{ '/developers' | relative_url }}#run-the-timeline-query).
+
+Explore the [released example graphs and SPARQL files]({{ '/examples' | relative_url }}#browse-all-examples), then review the [analytics demonstrations]({{ release | replace: '/blob/', '/tree/' }}/analytics_demonstration).
 
 ## Documentation
 
-### Online Documentation
+The [online ontology reference]({{ site.cac_ontology.namespace }}/) lists the vocabulary by topic. For a closer look at the v{{ site.cac_ontology.version }} design, read the [architecture]({{ release }}/docs/architecture.md), [design principles]({{ release }}/docs/design.md), [user guide]({{ release }}/docs/user_doc.md), [product requirements]({{ release }}/docs/PRD.md) and [glossary]({{ release }}/docs/glossary.md).
 
-- **[Entities A-Z](https://cacontology.projectvic.org/entities-az.html)** - Complete entity reference
-- **[Ontology Documentation](https://cacontology.projectvic.org/){:target="_blank" rel="noopener noreferrer"}** - Technical documentation
-- **[Getting Started Guide]({{ '/getting-started' | relative_url }})** - Introduction and quick start
+## Tools and software
 
-### Repository Documentation
+Project VIC supports the [CASE/UCO SDK]({{ site.cac_ontology.sdk_url }}) for developers. Try a [CAC modeling recipe]({{ '/developers/recipes' | relative_url }}), [model with AI]({{ '/developers/ai-modeling' | relative_url }}) using the SDK's Model Context Protocol server or [query the vocabulary directly]({{ site.cac_ontology.namespace }}/agents.html). Follow the [Python and Docker instructions]({{ '/resources/downloads' | relative_url }}#validation) to run the release checks.
 
-The [GitHub repository](https://github.com/Project-VIC-International/CAC-Ontology){:target="_blank" rel="noopener noreferrer"} contains:
+## Related projects
 
-- `docs/architecture.md` - System architecture
-- `docs/design.md` - Design principles
-- `docs/user_doc.md` - User guide
-- `docs/PRD.md` - Product requirements
-- `docs/glossary.md` - Terminology
+CAC v{{ site.cac_ontology.version }} uses [CASE](https://caseontology.org/) and the [Unified Cyber Ontology](https://unifiedcyberontology.org/) at version {{ site.cac_ontology.case_uco_version }}. Explore the [CASE](https://github.com/casework/CASE) and [UCO](https://github.com/ucoProject) projects on GitHub. [Project VIC International](https://www.projectvic.org/) builds tools including VICTrace on this shared vocabulary.
 
-## Examples and Tutorials
+## Support resources
 
-- **[Examples Gallery]({{ '/examples' | relative_url }})** - 61 real-world example knowledge graphs (v3.1.0)
-- **SPARQL Queries** - 32 example suites in `example_SPARQL_queries/`
-- **Analytics Demonstrations** - Located in `analytics_demonstration/` directory
-- **AI modeling**: [Model with AI]({{ '/developers/ai-modeling' | relative_url }}) via the CASE/UCO SDK MCP server
+[Join the community]({{ '/community' | relative_url }}), [contact the project]({{ '/contact' | relative_url }}) or [report a problem on GitHub](https://github.com/Project-VIC-International/CAC-Ontology/issues). Keep case information out of public reports.
 
-## Tools and Software
+## Additional resources
 
-### CASE/UCO SDK
-
-- **Repository**: [github.com/vulnmaster/CASE-UCO-SDK](https://github.com/vulnmaster/CASE-UCO-SDK)
-- Multi-language bindings (Python, C#, Java, Rust), modeling recipes, and MCP server
-
-### Python Tools
-
-The CAC Ontology repository includes Python tools for working with the ontology:
-
-```bash
-git clone https://github.com/Project-VIC-International/CAC-Ontology.git
-cd CAC-Ontology
-pip install -r requirements.txt
-```
-
-### Docker Validation
-
-Validation infrastructure:
-
-```bash
-docker compose -f testing/docker-compose.yaml up -d
-```
-
-## Related Projects
-
-### CASE Ontology
-
-- **Website**: [caseontology.org](https://caseontology.org)
-- **Repository**: [GitHub](https://github.com/casework/CASE)
-- **Current pin (CAC v3.1.0)**: CASE/UCO **1.5.0**
-
-### Unified Cyber Ontology (UCO)
-
-- **Repository**: [GitHub](https://github.com/ucoProject)
-
-### CASE/UCO SDK
-
-- **Repository**: [GitHub](https://github.com/vulnmaster/CASE-UCO-SDK)
-
-### Project VIC International
-
-- **Website**: [projectvic.org](https://projectvic.org)
-- Building its Technology Ecosystem (including VICTrace) on CAC Ontology and CASE/UCO
-
-## Support Resources
-
-- [Community]({{ '/community' | relative_url }}) - Join discussions and get help
-- [Contact]({{ '/contact' | relative_url }}) - Reach out with questions
-- [GitHub Issues](https://github.com/Project-VIC-International/CAC-Ontology/issues){:target="_blank" rel="noopener noreferrer"} - Report bugs and request features
-
-## Additional Resources
-
-- [Releases]({{ '/releases' | relative_url }}) - Version information and downloads
-- [Contributing Guidelines](https://github.com/Project-VIC-International/CAC-Ontology/blob/main/CONTRIBUTING.md){:target="_blank" rel="noopener noreferrer"} - How to contribute
-- [License](https://github.com/Project-VIC-International/CAC-Ontology/blob/main/license.md){:target="_blank" rel="noopener noreferrer"} - Apache License 2.0
-
+[Releases]({{ '/releases' | relative_url }}) · [Contributing guidelines](https://github.com/Project-VIC-International/CAC-Ontology/blob/main/CONTRIBUTING.md) · [Apache License 2.0]({{ release }}/license.md)

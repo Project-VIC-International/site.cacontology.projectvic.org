@@ -1,124 +1,26 @@
-# Deployment Guide
+# Publishing the training site
 
-This guide explains how to deploy the CAC Ontology website to GitHub Pages.
+GitHub Pages serves [site.cacontology.projectvic.org](https://site.cacontology.projectvic.org/) from the [Pages workflow](.github/workflows/pages.yml). Pages uses GitHub Actions as its source. The custom domain is in `CNAME`, and `_config.yml` sets the same origin with an empty base path. Keep the existing DNS and HTTPS configuration.
 
-## Prerequisites
+## Release review
 
-- A GitHub repository (either the main CAC-Ontology repo or a separate website repo)
-- GitHub Pages enabled in repository settings
-- Custom domain configured (site.cacontology.projectvic.org)
+1. Create a release branch from `main`. Change `site_version` in `_config.yml` and add a matching entry to [CHANGELOG.md](CHANGELOG.md). Site tags use `vMAJOR.MINOR.PATCH`. The first planned tag is `v3.2.0`.
+2. Set `cac_ontology.version` to the ontology being taught. Check its release notes, example profiles and reference statistics. Verify the public SDK's own vocabulary manifest before changing `sdk_version`. A site-only correction can use a new patch version without changing either upstream version.
+3. Follow [the build instructions](README.md#build-and-test). Review the home page, each learning path, previous releases, the archive, slides and optional video. Check navigation by keyboard, the dialog's Escape key, narrow screens and the external sources for changed claims. Test private browsing with optional services off.
+4. Open a pull request to `main`. Review CI results, source citations and reviewer comments before merging. Record solutions in related issues before closing them. Keep pending content requests open.
 
-## Deployment Options
+## Publication and tagging
 
-### Option 1: GitHub Actions (Recommended)
+After review, a push to `main` triggers validation and Pages deployment. Pull requests have read-only checks. Only a main-branch build packages the static site, with one day of retention, and the deployment waits for both exercise tests. A manual run from `main` also publishes. Do not check in `_site` or attach build archives to releases.
 
-The repository includes a GitHub Actions workflow (`.github/workflows/pages.yml`) that automatically builds and deploys the site when changes are pushed to the `main` branch.
+After deployment, `node tests/live.mjs` checks the live sitemap, version on every listed page, assets and download checksums. This step retries while caches refresh. Also verify the live homepage, [sitemap](https://site.cacontology.projectvic.org/sitemap.xml), training paths, example downloads, release history and links to the reference. Confirm the deployed commit in the Pages environment. Create a GitHub release with a new tag targeting **that exact reviewed commit**, using the matching site changelog entry. This repository's tag is independent of the CAC-Ontology tag.
 
-**Steps:**
-
-1. Ensure the workflow file exists at `.github/workflows/pages.yml`
-2. Push your changes to the `main` branch
-3. GitHub Actions will automatically:
-   - Build the Jekyll site
-   - Deploy to GitHub Pages
-   - Use the custom domain from the `CNAME` file
-
-**To enable:**
-- Go to repository Settings → Pages
-- Set Source to "GitHub Actions"
-- The workflow will handle the rest
-
-### Option 2: Manual Deployment
-
-If you prefer to deploy manually:
-
-1. Build the site locally:
-   ```bash
-   bundle exec jekyll build
-   ```
-
-2. Push the `_site` directory to the `gh-pages` branch:
-   ```bash
-   git subtree push --prefix _site origin gh-pages
-   ```
-
-3. Configure GitHub Pages to use the `gh-pages` branch
-
-## Custom Domain Configuration
-
-The `CNAME` file contains the custom domain: `site.cacontology.projectvic.org`
-
-**DNS Configuration:**
-
-You'll need to configure DNS records for `site.cacontology.projectvic.org`:
-
-1. Add a CNAME record pointing to your GitHub Pages URL:
-   ```
-   site.cacontology.projectvic.org → yourusername.github.io
-   ```
-
-2. Or add A records pointing to GitHub's IP addresses:
-   ```
-   site.cacontology.projectvic.org → 185.199.108.153
-   site.cacontology.projectvic.org → 185.199.109.153
-   site.cacontology.projectvic.org → 185.199.110.153
-   site.cacontology.projectvic.org → 185.199.111.153
-   ```
-
-**GitHub Configuration:**
-
-1. Go to repository Settings → Pages
-2. Under "Custom domain", enter: `site.cacontology.projectvic.org`
-3. Check "Enforce HTTPS" (after DNS propagates)
-
-## Local Testing
-
-Before deploying, test the site locally:
-
-```bash
-# Install dependencies
-bundle install
-
-# Serve locally
-bundle exec jekyll serve
-
-# View at http://localhost:4000
-```
+The separate weekly [external link check](.github/workflows/links.yml) builds the site and checks public destinations. Inspect the log for automated requests that were refused or rate-limited. External checks can also be run with `node tests/external.mjs` against a production build.
 
 ## Troubleshooting
 
-### Build Failures
+- If a build fails, review the first failing check. Refresh the lock deliberately with Bundler, review the changes and rerun the advisory and browser checks. Keep the lock's platform entries and checksums.
+- For styling problems, check the deployed `/assets/css/main.css` and its HTTP response. For domain problems, check the Pages source, `CNAME`, DNS and HTTPS status in repository settings.
+- If a published change must be reversed, revert the change through a reviewed pull request. Verify the resulting deployment and record the correction as a new patch release. Keep existing release tags intact.
 
-- Check GitHub Actions logs for errors
-- Verify all dependencies are in `Gemfile`
-- Ensure `_config.yml` is valid YAML
-
-### Custom Domain Issues
-
-- Verify DNS records are correct
-- Wait for DNS propagation (can take up to 48 hours)
-- Check GitHub Pages settings for domain configuration
-- Ensure `CNAME` file is in the repository root
-
-### Styling Issues
-
-- Clear browser cache
-- Verify SCSS files are compiling correctly
-- Check that `assets/css/main.scss` imports custom styles
-
-## Repository Structure
-
-For GitHub Pages deployment, the site can be:
-
-1. **In the main branch** (root or `docs/` folder)
-2. **In a separate branch** (`gh-pages`)
-3. **Built via GitHub Actions** (recommended)
-
-The current setup uses GitHub Actions for automatic deployment.
-
-## Additional Resources
-
-- [GitHub Pages Documentation](https://docs.github.com/en/pages)
-- [Jekyll Documentation](https://jekyllrb.com/docs/)
-- [Custom Domain Setup](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)
-
+See [GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site) and [Jekyll](https://jekyllrb.com/docs/).

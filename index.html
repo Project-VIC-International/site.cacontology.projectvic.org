@@ -1,185 +1,114 @@
 ---
 layout: default
-title: Home
+title: Project and training
+description: Learn to record, exchange and check investigation data with the Crimes Against Children Ontology. Follow a fictional case as an investigator, ontologist or developer.
 ---
+{% assign cac = site.cac_ontology %}
+{% assign repo = 'https://github.com/Project-VIC-International/CAC-Ontology' %}
 
-{% unless jekyll.environment %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CAC Ontology - Home</title>
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-</head>
-<body>
-{% endunless %}
-
-<section class="hero-section" aria-label="Hero section">
-  <h1>CAC Ontology</h1>
-  <p>An international standard supporting automated combination, validation, and analysis of crimes against children investigation information</p>
-  <div style="margin-top: 2rem;">
-    <a href="{{ '/community' | relative_url }}" class="btn-primary" aria-label="Join the CAC Ontology community">Join The Community</a>
-    <a href="{{ '/getting-started' | relative_url }}" class="btn-secondary" aria-label="Get started with CAC Ontology">Get Started</a>
-    <a href="{{ '/developers/ai-modeling' | relative_url }}" class="btn-secondary" aria-label="Model investigation data with AI using the CASE/UCO SDK">Model with AI</a>
-  </div>
-</section>
-
-<section class="intro-section" aria-labelledby="watch-overview-heading">
-  <h2 id="watch-overview-heading">Watch the overview</h2>
-  <p>
-    A short video introduction to what CAC Ontology is and how it helps people model and exchange investigation knowledge.
-  </p>
-  <div class="video-embed" data-consent-category="media" data-youtube-id="lg88a8bpors" aria-label="CAC Ontology overview video">
-    <p>
-      Video is hosted on YouTube. To protect your privacy, the embed loads only after you enable media.
-      <a href="https://youtu.be/lg88a8bpors" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.
-    </p>
-    <button type="button" class="btn-secondary js-open-privacy-settings" aria-label="Open privacy settings to enable video">
-      Enable video
-    </button>
-  </div>
-</section>
-
-<section class="intro-section" aria-labelledby="latest-release-heading">
-  <h2 id="latest-release-heading">Latest release: v3.1.0</h2>
-  <p>
-    <strong>CAC Ontology v3.1.0</strong> expands investigation modeling while pinning interoperability to
-    <strong>CASE/UCO 1.5.0</strong> and <strong>gUFO 1.0.0</strong>. Highlights include the spine-level Conditioning
-    macro-phase, CaseLinker exploitation-lifecycle extensions, richer legal-outcomes modeling, structured NCMEC
-    aggregate-report statistics, and attribution / victim-vulnerability concepts.
-  </p>
-  <p>
-    Project VIC International is building its Technology Ecosystem on this open semantic foundation — including
-    <strong>VICTrace</strong> and AI-assisted modeling through the
-    <a href="https://github.com/vulnmaster/CASE-UCO-SDK" target="_blank" rel="noopener noreferrer">CASE/UCO SDK</a>
-    and its MCP server.
-  </p>
-  <div style="margin-top: 1.25rem;">
-    <a href="{{ '/releases' | relative_url }}" class="btn-primary" aria-label="Read CAC Ontology v3.1.0 release notes">Release notes</a>
-    <a href="https://github.com/Project-VIC-International/CAC-Ontology/releases/tag/v3.1.0" class="btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="View v3.1.0 on GitHub">GitHub release</a>
-    <a href="https://www.figma.com/deck/sP6RILkazvPti5xx3DVqnl" class="btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="Open CAC Ontology presentation">Presentation</a>
-  </div>
-</section>
-
-<section class="intro-section" aria-labelledby="express-exchange-heading">
-  <h2 id="express-exchange-heading">Express & Exchange</h2>
-  <p>
-    The <strong>Crimes Against Children (CAC) Ontology Family</strong> is a community-developed evolving standard that provides a structured (ontology-based) specification for representing information commonly analyzed and exchanged by people and systems during investigations involving digital evidence related to crimes against children.
-  </p>
-  <p>
-    The power of CAC Ontology is that it provides a common language to support automated normalization, combination and validation of varied information sources to facilitate analysis and exploration of investigative questions (who, when, how long, where). In addition to representing tool results, CAC Ontology ensures that analysis results can be traced back to their source(s), keeping track of when, where and who used which tools to perform investigative actions on data sources.
-  </p>
-  <p>
-    CAC Ontology extends the <strong>Unified Cyber Ontology (UCO)</strong>, the <strong>Cyber-investigation Analysis Standard Expression (CASE) Ontology</strong> (currently pinned to <strong>CASE/UCO 1.5.0</strong>), and the <strong>Unified Foundational Ontology (gUFO)</strong>. This powerful combination provides specialized modules for modeling child exploitation investigations, operations, legal processes, reporting, offender tradecraft, and digital forensics activities with high semantic precision.
-  </p>
-  <p>
-    CAC Ontology is part of the Linux Foundation <a href="https://cyberdomainontology.org/" target="_blank" rel="noopener noreferrer">Cyber Domain Ontology</a> ecosystem, which provides a shared foundation for interoperable cyber-investigation information exchange.
-  </p>
-</section>
-
-<section class="intro-section" aria-labelledby="language-encoded-heading">
-  <h2 id="language-encoded-heading">CAC Ontology is language encoded</h2>
-  <p>
-    Think of CAC Ontology as a way to write the language we already use as a connected graph.
-  </p>
-  <ul>
-    <li><strong>Namespaces</strong>: topic-specific vocabularies (a “subdomain of language”)</li>
-    <li><strong>Classes</strong>: the concepts you want to talk about</li>
-    <li><strong>Properties</strong>: how concepts are described and connected</li>
-    <li><strong>SHACL</strong>: business rules that validate the “grammar” of your data</li>
-  </ul>
-</section>
-
-<section class="intro-section" aria-labelledby="about-initiative-heading">
-  <h2 id="about-initiative-heading">About the Initiative</h2>
-  <p>
-    The CAC Ontology is shepherded by <strong>Project VIC International</strong>, but further development of this initiative is open to any participant. The CAC Ontology represents many of the concepts used in spoken and written language globally by government and law enforcement agencies, NGOs, academic organizations, and commercial industry.
-  </p>
-  <p>
-    Our plan is to continue to evolve this family of ontologies to represent new victim-centric language as it is developed and used across the world. We view the CAC Ontology as a semantic foundation that AI technologies can build upon.
-  </p>
-  <p>
-    We understand that not all language is represented, so we ask persons and organizations to provide concepts, documents, and data that we can reference to improve the CAC Ontology.
-  </p>
-</section>
-
-<section class="features-section" aria-labelledby="key-features-heading">
-  <h2 id="key-features-heading">Key Features</h2>
-  <div class="feature-grid">
-    <div class="feature-card">
-      <h3>Semantic Spine + v3.1.0</h3>
-      <p>Stable <code>cac-core:</code> class hierarchy (Entity, EnduringEntity, Event, Situation, Role, Phase, and branches), now with Conditioning macro-phase and CaseLinker exploitation-lifecycle extensions for offense-trajectory modeling.</p>
-    </div>
-    <div class="feature-card">
-      <h3>35+ Specialized Modules</h3>
-      <p>Comprehensive coverage of child exploitation investigation domains organized into six domain areas plus a core semantic spine and bridge layer, with 2,209 classes and 2,527 properties across 97 ontology files.</p>
-    </div>
-    <div class="feature-card">
-      <h3>CASE/UCO SDK + MCP</h3>
-      <p>Model investigation data quickly into validated CASE/UCO/CAC graphs with Python, C#, Java, and Rust bindings, dozens of modeling recipes, and an LLM-ready MCP server for ontology discovery and validation.</p>
-    </div>
-    <div class="feature-card">
-      <h3>CASE/UCO 1.5.0 + gUFO</h3>
-      <p>Pinned imports to CASE/UCO 1.5.0 and gUFO 1.0.0, with bridge modules for alignment and stable unversioned ontology document IRIs (versioning via <code>owl:versionIRI</code>).</p>
-    </div>
-    <div class="feature-card">
-      <h3>Real-World Examples</h3>
-      <p>61 example knowledge graphs based on actual law enforcement cases demonstrating practical applications of the ontology in real investigations, with 32 SPARQL analytics suites.</p>
-    </div>
-    <div class="feature-card">
-      <h3>Technology Ecosystem</h3>
-      <p>Project VIC International is building its open ecosystem — including VICTrace digital forensics — on CAC Ontology and CASE/UCO as the shared semantic foundation.</p>
-    </div>
-  </div>
-</section>
-
-<section class="cta-section" style="text-align: center; padding: 3rem 2rem; background-color: #f9fafb; margin: 3rem 0; border-radius: 8px;" aria-labelledby="get-started-heading">
-  <h2 id="get-started-heading">Get Started Today</h2>
-  <p style="font-size: 1.1rem; margin-bottom: 2rem;">
-    Join the community of investigators, researchers, and developers working to standardize crimes against children investigation data.
-  </p>
+<section class="hero" aria-labelledby="project">
   <div>
-    <a href="{{ '/getting-started' | relative_url }}" class="btn-primary" aria-label="Jump right in to get started with CAC Ontology">Jump Right In</a>
-    <a href="{{ '/community' | relative_url }}" class="btn-secondary" aria-label="Join the CAC Ontology community">Join The Community</a>
+    <p class="eyebrow">Project &amp; training · v{{ site.site_version }}</p>
+    <h1 id="project">Crimes Against Children Ontology</h1>
+    <p>Was the child last seen at the park or on the corner? CAC Ontology helps teams record who said what, when it happened and which source supports each detail.</p>
+    <div class="actions">
+      <a class="button" href="#training">Find your path</a>
+      <a class="button secondary" href="{{ '/caselinker' | relative_url }}">Try CaseLinker</a>
+    </div>
+  </div>
+  <figure class="timeline">
+    <figcaption>Missing child <span>Fictional case</span></figcaption>
+    <ol>
+      <li><time datetime="2026-09-01T15:05:00-04:00">15:05</time> Witness sees the child</li>
+      <li><time datetime="2026-09-01T15:40:00-04:00">15:40</time> Child discovered missing</li>
+      <li><time datetime="2026-09-01T16:18:00-04:00">16:18</time> Officer receives the report</li>
+      <li><time datetime="2026-09-01T16:31:00-04:00">16:31</time> Officer enters the US missing-person record</li>
+    </ol>
+    <a href="{{ '/investigators#reconstruct-the-timeline' | relative_url }}">Which times belong in the handoff? <span aria-hidden="true">→</span></a>
+  </figure>
+</section>
+
+<section id="training" aria-labelledby="get-started-heading">
+  <h2 id="get-started-heading">Choose your training</h2>
+  <p>New to the project? <a href="{{ '/getting-started' | relative_url }}">Start with the basics</a> or <a href="{{ cac.namespace }}/">browse the term dictionary <span aria-hidden="true">↗</span><span class="sr-only"> (external site)</span></a>.</p>
+  <div class="cards">
+    <article class="card">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9"/><path d="M13 8v5l3 2M20 20l8 8"/></svg>
+      <h3><a href="{{ '/investigators' | relative_url }}">Crimes Against Children Investigators</a></h3>
+      <p>Prepare a shift handoff. Work out how long it took for the report to reach an officer and check what the witness actually saw.</p>
+      <ul>
+        <li><a href="{{ '/investigators#reconstruct-the-timeline' | relative_url }}">Reconstruct the timeline</a></li>
+        <li><a href="{{ '/investigators#check-the-sources' | relative_url }}">Compare the two locations</a></li>
+        <li><a href="{{ '/investigators#practice-with-your-team' | relative_url }}">Practice with your team</a></li>
+      </ul>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 10 8 22m10-12 6 12M11 25h10"/><circle cx="16" cy="7" r="4"/><circle cx="7" cy="25" r="4"/><circle cx="25" cy="25" r="4"/></svg>
+      <h3><a href="{{ '/ontologists' | relative_url }}">Ontologists</a></h3>
+      <p>Map each event to the vocabulary. Keep the witness account, the report and the database entry distinct as records move between systems.</p>
+      <ul>
+        <li><a href="{{ '/ontologists#map-the-timeline' | relative_url }}">Map the four timestamps</a></li>
+        <li><a href="{{ '/ontologists#test-the-mapping' | relative_url }}">Test the mapping</a></li>
+        <li><a href="{{ '/ontology' | relative_url }}">Explore the ontology modules</a></li>
+      </ul>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m10 9-7 7 7 7m12-14 7 7-7 7M19 5l-6 22"/></svg>
+      <h3><a href="{{ '/developers' | relative_url }}">Developers</a></h3>
+      <p>Load the example graph, query it and check what your application returns when a record is missing.</p>
+      <ul>
+        <li><a href="{{ '/developers#run-the-timeline-query' | relative_url }}">Run the SPARQL query</a></li>
+        <li><a href="{{ '/developers/recipes' | relative_url }}">Try CASE/UCO SDK recipes</a></li>
+        <li><a href="{{ '/developers/ai-modeling' | relative_url }}">Model with AI</a></li>
+      </ul>
+    </article>
   </div>
 </section>
 
-<section class="quick-links" aria-labelledby="quick-links-heading">
-  <h2 id="quick-links-heading">Quick Links</h2>
-  <div class="feature-grid">
-    <div class="feature-card">
-      <h3><a href="https://cacontology.projectvic.org/" target="_blank" rel="noopener noreferrer">Ontology Documentation</a></h3>
-      <p>Explore the comprehensive ontology modules, their relationships, and usage guidelines. <a href="https://github.com/Project-VIC-International/CAC-Ontology" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
-    </div>
-    <div class="feature-card">
-      <h3><a href="{{ '/examples' | relative_url }}">Examples & Gallery</a></h3>
-      <p>View real-world examples and use cases from actual law enforcement investigations.</p>
-    </div>
-    <div class="feature-card">
-      <h3><a href="{{ '/resources' | relative_url }}">Resources</a></h3>
-      <p>Access downloads, publications, presentations, and reference materials.</p>
-    </div>
-    <div class="feature-card">
-      <h3><a href="{{ '/community/join' | relative_url }}">Join the Community</a></h3>
-      <p>Get involved in developing and improving the ontology for crimes against children investigations.</p>
-    </div>
-    <div class="feature-card">
-      <h3><a href="{{ '/community/adopters' | relative_url }}">Adopters</a></h3>
-      <p>See organizations and agencies using CAC Ontology in their investigations and operations.</p>
-    </div>
-    <div class="feature-card">
-      <h3><a href="https://github.com/vulnmaster/CASE-UCO-SDK" target="_blank" rel="noopener noreferrer">CASE/UCO SDK</a></h3>
-      <p>Multi-language SDK and MCP server for rapid, validated modeling of cyber-investigation and CAC domain data.</p>
-    </div>
-    <div class="feature-card">
-      <h3><a href="https://www.figma.com/deck/sP6RILkazvPti5xx3DVqnl" target="_blank" rel="noopener noreferrer">Presentation</a></h3>
-      <p>View the CAC Ontology presentation deck covering the ontology, interoperability, and ecosystem direction.</p>
-    </div>
+<section class="join" aria-labelledby="case-title">
+  <h2 id="case-title">Ask a question about published cases</h2>
+  <p>Try <a href="{{ '/caselinker' | relative_url }}">CaseLinker in your browser</a>. Find Florida cases that began with a CyberTip, compare the platforms mentioned and check the passages behind an answer. CaseLinker draws on public agency and court records. Never enter private or active case information.</p>
+  <p><a href="{{ '/caselinker#try-a-question' | relative_url }}">Ask in plain language</a> · <a href="{{ '/caselinker#follow-the-source' | relative_url }}">Trace a source</a> · <a href="{{ '/developers#query-caselinker-with-an-agent' | relative_url }}">Query with an SDK agent</a></p>
+</section>
+
+<section class="overview" aria-labelledby="watch-overview-heading">
+  <div>
+    <h2 id="watch-overview-heading">Watch the overview</h2>
+    <p>See how a shared vocabulary helps teams exchange investigation records. For the latest terms and examples, use the v{{ cac.version }} guides.</p>
+    <p><a href="{{ cac.presentation_url }}">Open the presentation</a> · <a href="{{ '/getting-started' | relative_url }}">Read the getting started guide</a></p>
+  </div>
+  <div class="video-embed" data-consent-category="media" data-youtube-id="{{ site.video_id | escape }}">
+    <p>To play the video here, allow YouTube in privacy settings. You can also watch it on YouTube.</p>
+    <button type="button" class="js-open-privacy-settings" hidden aria-haspopup="dialog">Video privacy settings</button>
+    <a href="https://youtu.be/{{ site.video_id | escape }}">Watch on YouTube <span aria-hidden="true">↗</span><span class="sr-only"> (external site)</span></a>
   </div>
 </section>
 
-{% unless jekyll.environment %}
-</body>
-</html>
-{% endunless %}
+<section aria-labelledby="latest-release-heading">
+  <h2 id="latest-release-heading">What changed in v{{ cac.version }}</h2>
+  <p>Teams can now record the steps in a missing-child response, link an analyst’s conclusions to the evidence and describe when someone was coerced into participating.</p>
+  <p><a href="{{ '/releases' | relative_url }}">Read release notes and history</a></p>
+  <p><strong>For technical staff</strong> · <a href="{{ repo }}/releases/tag/v{{ cac.version }}">Get the GitHub release</a> · <a href="{{ cac.namespace }}/statistics.html">View coverage</a></p>
+</section>
+
+<section aria-labelledby="key-features-heading">
+  <h2 id="key-features-heading">For developers building with the CASE/UCO SDK</h2>
+  <p>Project VIC supports the <a href="{{ cac.sdk_url }}">CASE/UCO SDK</a> for adopters. Start with <a href="{{ '/developers/recipes' | relative_url }}">modeling recipes for CyberTips, hotline referrals and missing-child investigations</a>. The <a href="{{ '/developers#validation' | relative_url }}">validation guide</a> explains which CAC version to check.</p>
+  <p>Project VIC also uses an <a href="{{ '/developers/recipes#warrant-returns' | relative_url }}">internal edition for warrant returns</a> to help adopters turn provider data into CASE/UCO/CAC Ontology knowledge graphs.</p>
+</section>
+
+<section aria-labelledby="express-exchange-heading">
+  <h2 id="express-exchange-heading">How teams exchange investigation records</h2>
+  <p>Tools can use different labels for the same event or the same label for different events. CAC Ontology lets teams combine reports, evidence and forensic results while keeping track of the sources, people, tools and actions behind each finding.</p>
+  <details>
+    <summary id="language-encoded-heading">How does the language of a case become a graph?</summary>
+    <p>A <strong>namespace</strong> identifies a vocabulary. A <strong>class</strong> describes a kind of thing, such as a missing-child report. A <strong>property</strong> connects that report to the child or records a time. <strong>SHACL</strong> rules check the structure of these records. Reviewers still need the original sources to decide whether a claim is supported.</p>
+    <p>The <a href="{{ '/ontology' | relative_url }}">semantic spine</a> is a shared set of definitions that connects events, roles and phases across modules. CAC extends the Cyber-investigation Analysis Standard Expression (CASE) and Unified Cyber Ontology (UCO) at {{ cac.case_uco_version }}, with gUFO {{ cac.gufo_version }} as a foundation. See the Linux Foundation’s <a href="https://cyberdomainontology.org/">Cyber Domain Ontology project</a> and <a href="{{ '/ontology/versioning' | relative_url }}">how identifiers and versions work</a>.</p>
+  </details>
+</section>
+
+<section id="about-initiative-heading" class="join" aria-labelledby="community-title">
+  <h2 id="community-title">Help improve CAC Ontology</h2>
+  <p>Project VIC International stewards this open project and uses it in tools such as VICTrace. Investigators, advocates, researchers and technology teams can help refine victim-centered language across jurisdictions. Suggest a missing concept with a public source or a fictional example. Keep case information private.</p>
+  <p><a href="{{ '/community/join' | relative_url }}">Join the community</a> · <a href="{{ '/community/adopters' | relative_url }}">Meet adopters</a> · <a href="{{ '/contact' | relative_url }}">Contact Project VIC</a></p>
+</section>

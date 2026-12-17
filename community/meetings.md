@@ -10,7 +10,7 @@ Information about CAC Ontology community meetings and events.
 
 ## Upcoming Meetings
 
-Community meetings are scheduled regularly to discuss:
+Check the announcements below for meeting dates. Community meetings can cover
 
 - Project updates and roadmap
 - Technical discussions
@@ -19,7 +19,7 @@ Community meetings are scheduled regularly to discuss:
 
 ### Meeting Schedule
 
-Meeting schedules will be announced through:
+Look for announcements through these channels.
 
 - GitHub Discussions
 - Project VIC International channels

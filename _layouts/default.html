@@ -2,8 +2,18 @@
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self';
+      script-src 'self' https://www.googletagmanager.com https://static.zdassets.com https://ekr.zdassets.com;
+      style-src 'self' 'unsafe-inline'; font-src 'self' data: https://*.zdassets.com;
+      img-src 'self' data: blob: https://*.zdassets.com https://*.zendesk.com https://*.google-analytics.com https://*.googletagmanager.com;
+      connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.zendesk.com https://*.zdassets.com https://*.zopim.com wss://*.zopim.com;
+      frame-src 'self' https://www.youtube-nocookie.com https://*.zendesk.com https://*.zdassets.com;
+      media-src 'self' https://*.zdassets.com;
+    ">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/brand/favicon-32x32.png' | relative_url }}">
     {%- seo -%}
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
     {%- feed_meta -%}
@@ -11,52 +21,55 @@
   </head>
 
   <body>
-    <a href="#main-content" class="skip-to-content">Skip to main content</a>
-    {%- include header.html -%}
-
-    <main id="main-content" class="page-content" aria-label="Content">
-      <div class="wrapper">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    {% assign segments = page.url | split: '/' %}
+    {% assign section_url = '/' | append: segments[1] %}
+    {% assign training_sections = 'investigators ontologists developers caselinker' | split: ' ' %}
+    {% include header.html %}
+    <main id="main-content" class="wrap" tabindex="-1">
+      {% if page.url == '/' %}
         {{ content }}
-      </div>
+      {% else %}
+        <div class="lesson">
+          <article>
+            <nav class="eyebrow breadcrumbs" aria-label="Breadcrumb">
+              <a href="{{ '/' | relative_url }}">Project &amp; training</a>
+              {% if training_sections contains segments[1] %}
+                <span aria-hidden="true">/</span> <a href="{{ '/#training' | relative_url }}">Training</a>
+              {% endif %}
+              {% if section_url != page.url %}
+                {% assign parent = site.pages | where: 'url', section_url | first %}
+                {% if parent %}
+                  <span aria-hidden="true">/</span> <a href="{{ section_url | relative_url }}">{{ parent.title | escape }}</a>
+                {% endif %}
+              {% endif %}
+              <span aria-hidden="true">/</span> <span aria-current="page">{{ page.title | escape }}</span>
+            </nav>
+            {% comment %}Give Markdown tables a keyboard-accessible scroll region even without JavaScript.{% endcomment %}
+            {% assign fragments = content | split: '<table>' %}
+            {% for fragment in fragments %}
+              {% if forloop.first %}
+                {{ fragment }}
+              {% else %}
+                {% assign columns = fragment | split: '</thead>' | first | strip_html | normalize_whitespace %}
+                <div class="table-scroll" role="region" tabindex="0" aria-label="Table {{ forloop.index0 }}. {{ columns | escape }}"><table>{{ fragment | replace_first: '</table>', '</table></div>' }}
+              {% endif %}
+            {% endfor %}
+          </article>
+          <aside aria-label="Explore this site">
+            {% for group in site.data.explore %}
+              <nav aria-label="{{ group.title }}">
+                <p class="eyebrow">{{ group.title }}</p>
+                {% for link in group.links %}
+                  <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+                {% endfor %}
+              </nav>
+            {% endfor %}
+          </aside>
+        </div>
+      {% endif %}
     </main>
-
-    {%- include footer.html -%}
-    
-    <script>
-      (function() {
-        var nav = document.getElementById('site-navigation');
-        var trigger = document.getElementById('nav-trigger');
-        var menu = document.getElementById('site-nav-menu');
-        if (!trigger || !menu) return;
-
-        function closeMenu() {
-          trigger.checked = false;
-          syncAria();
-        }
-
-        function syncAria() {
-          var open = trigger.checked;
-          trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        }
-
-        trigger.addEventListener('change', syncAria);
-        syncAria();
-
-        document.addEventListener('click', function(e) {
-          if (!trigger.checked) return;
-          if (nav && !nav.contains(e.target)) closeMenu();
-        });
-
-        document.addEventListener('keydown', function(e) {
-          if (e.key === 'Escape' && trigger.checked) closeMenu();
-        });
-
-        menu.querySelectorAll('.page-link').forEach(function(link) {
-          link.addEventListener('click', closeMenu);
-        });
-      })();
-    </script>
+    {% include footer.html %}
     <script src="{{ '/assets/js/consent.js' | relative_url }}" defer></script>
   </body>
 </html>
-

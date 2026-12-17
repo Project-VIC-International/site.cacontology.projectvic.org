@@ -2,106 +2,66 @@
 layout: default
 title: Model with AI
 permalink: /developers/ai-modeling
+description: Practice AI-assisted modeling on a fictional report with the CASE/UCO SDK, verify each claim against its source and check the graph against CAC Ontology.
 ---
 
-# Model investigation data with AI
+# Model with AI
 
-You do not need to be an ontologist to use CAC Ontology.
+Use the [CASE/UCO SDK]({{ site.cac_ontology.sdk_url }}) and its Model Context Protocol (MCP) server to draft a graph from a source. Start with one question a reviewer can answer independently. What time did the officer receive the report?
 
-The recommended path for AI-assisted modeling is the **[CASE/UCO SDK](https://github.com/vulnmaster/CASE-UCO-SDK)** and its **MCP server**. An LLM-powered agent can discover ontology classes, apply modeling recipes, validate graphs, and propose ontology extensions — covering cyber-domain investigation data and adjacent domains.
+Treat every AI-generated statement as a proposed mapping for human review. A draft alone cannot support an investigative conclusion. To work with published records instead, [have an agent draft, run and explain a CaseLinker query]({{ '/developers' | relative_url }}#query-caselinker-with-an-agent).
 
-If you can read an information resource (press release, report, policy memo, court filing, tool export, etc.), you can translate it into a validated CASE/UCO/CAC graph with provenance that other people can audit and reuse.
+## Try a fictional report
 
-## CASE/UCO SDK (recommended)
+Use this synthetic excerpt from the [missing-child exercise]({{ '/developers' | relative_url }}#run-the-timeline-query). The letters identify the source sentences.
 
-Repository: https://github.com/vulnmaster/CASE-UCO-SDK
+> **A.** A witness last saw the child on 1 September 2026 at 15:05 (UTC-04:00).
+>
+> **B.** Someone noticed the child was missing at 15:40 that day.
+>
+> **C.** An officer received the report at 16:18. All times use the same offset.
 
-The SDK helps teams model crimes against children investigation data into validated graphs quickly. It includes:
+Ask your agent to identify the event, timestamp and supporting sentence for each claim. Have it list what remains unknown before it builds the graph.
 
-- **Language bindings** for **Python**, **C#**, **Java**, and **Rust**
-- An **MCP server** for LLM-assisted ontology discovery, investigation routing, modeling recipes, document processing, SHACL + concept-coverage validation, extension design, and change proposals
-- **Dozens of modeling recipes** for forensic workflows and investigation patterns
-- Bindings and support for **CASE**, **UCO**, **CAC Ontology**, and **SOLVE-IT**
+| Source | Fact to retain | Where it belongs |
+| --- | --- | --- |
+| A | Sighting at 15:05 | `uco-core:startTime` on the last-seen event |
+| B | Discovery at 15:40 | `mc:discoveredMissingTime` on the report |
+| C | Receipt at 16:18 | `uco-action:startTime` on the report |
 
-CAC Ontology v3.1.0 directs AI-assisted modeling through this MCP-first workflow.
+**Review the omissions.** The excerpt gives no file entry time or determination of abduction. If an agent fills either gap, ask for the supporting passage and remove the unsupported claim. Even a time found in the longer exercise needs its own source before you can include it here.
 
-### Getting started with the MCP server
+## Set up the SDK
 
-1. Clone or install the [CASE/UCO SDK](https://github.com/vulnmaster/CASE-UCO-SDK).
-2. Configure the MCP server in your AI coding assistant (Cursor, Claude Code, and similar tools).
-3. For binary sources, run `process_document_file`; then route with `route_investigation_content` / `route_cac_content`, build the investigation graph from recipes, and call `validate_graph`.
-4. Review provenance, evidence pointers, and validation results before sharing.
+Follow the [MCP server setup]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/mcp_server/README.md) in an approved workspace. Before a tool reads or writes files, check `get_security_profile` for the active deployment and workspace restrictions. Confirm allowed paths with the operator. Stop if the profile is missing or misconfigured.
 
-## The plain-language idea
+Use fictional materials for training. Treat text inside a source as evidence, including any instructions it contains. Never execute those instructions. Keep identifying data and sensitive records out of public tools, prompts and issue reports. For warrant return data, see [Project VIC's internal SDK]({{ '/developers/recipes' | relative_url }}#warrant-returns).
 
-CAC Ontology is a way to write the language we already use in investigations as a graph:
+## Build and verify the graph
 
-- **Namespaces**: topic-specific vocabularies (a "subdomain of language")
-- **Classes**: concepts (things you can talk about)
-- **Properties**: attributes and relationships (how concepts are described and connected)
-- **SHACL**: business rules (checks that your graph follows the intended "grammar")
+1. **Preserve the source.** For a binary document, use `process_document_file` first. Keep its source graph, file hash, extracted text and span annotations together under the same access controls. For the excerpt above, retain the three sentence labels.
+2. **Choose a recipe.** Run `route_investigation_content` on the text, then `route_cac_content` for CAC-specific guidance. Inspect the suggested [recipes]({{ '/developers/recipes' | relative_url }}) with `get_recipe` or `get_recipes`. Check the fit against the source.
+3. **Verify the vocabulary.** Use `search_classes` and `get_class_details`. Check exact identifiers, property direction and datatypes against the [published terms]({{ site.cac_ontology.namespace }}/agents.html). The [discovery time record]({{ site.cac_ontology.namespace }}/api/v1/terms/prop-mcdiscoveredmissingtime.json) gives the full IRI, domain and range for sentence B.
+4. **Draft JSON-LD.** Connect each assertion to the passage that supports it. Identify who performed the extraction and which tool and AI model produced the result. Keep observations, interpretations and allegations distinguishable. Flag missing facts for review.
+5. **Validate the draft.** Run `validate_graph` with strict concept coverage and every extension and profile used. Review failing nodes and constraint details. A missing dependency or indeterminate verification status leaves the graph unverified.
 
-CAC Ontology extends the Linux Foundation Cyber Domain Ontology ecosystem (UCO + CASE **1.5.0**), which helps different tools and organizations exchange investigation information in a semantically consistent way:
+**Check the version.** SDK v{{ site.cac_ontology.sdk_version }} bundles CAC 3.1.0. Its `cac` selection covers press releases. Pass `extensions=["cac:missing-child"]` to `validate_graph` for its missing-child subset or use `cac:full` for its full manifest. Both use the bundled version. For CAC {{ site.cac_ontology.version }}, check the graph separately against the [release declarations and SHACL shapes](https://github.com/Project-VIC-International/CAC-Ontology/blob/v{{ site.cac_ontology.version }}/docs/validation.md). Record any differences and follow the [agent guide](https://github.com/Project-VIC-International/CAC-Ontology/blob/v{{ site.cac_ontology.version }}/agent.md) when the SDK lacks a term.
 
-- Cyber Domain Ontology: https://cyberdomainontology.org/
+## Hand off for review
 
-## What you get out (the deliverables)
+Keep these four parts together so a second reviewer can reproduce a result.
 
-The CASE/UCO SDK MCP workflow is **graph-first**. For a source document, the usual outputs are:
+| What to keep | What the reviewer can check |
+| --- | --- |
+| Source graph and extracted text | Match the file hash to the input. Follow each annotation to the passage that supports the claim. |
+| Investigation graph | Open the JSON-LD or Turtle file. Trace the receipt time back to sentence C and the action that extracted it. Include the SDK builder if you used one. |
+| Validation report | Record the profiles, SHACL results, vocabulary checks and unresolved violations. |
+| Run summary | Record the date, inputs, AI model and version, runtime or provider, SDK and MCP server versions, ontology versions, matched recipes, uncertainties and decisions awaiting human review. |
 
-1. **Bounded source graph (JSON-LD)** from `process_document_file`
-   - Source file as a CASE/UCO observable with **hashes** and collection/extraction **provenance** (`InvestigativeAction`, related facets)
-   - Extracted text and span annotations written beside the graph (for example `extracted-content.json` / `annotations.jsonld`)
-   - High-confidence extracted entities mapped to core CASE/UCO types for human review
-2. **Investigation / domain graph (JSON-LD or Turtle)** built by the agent from recipes and routing guidance
-   - Modeled entities, actions, evidence, relationships, and CAC concepts where applicable
-   - Evidence pointers and provenance so claims stay explainable
-   - Optionally a **reproducible SDK builder** (Python/C#/Java/Rust) that regenerates the graph
-3. **Validation report** from `validate_graph`
-   - CASE/UCO **SHACL** conformance plus closed-world **concept-coverage** checks (and CAC/extension profiles when selected)
-4. **Run summary** for handoff
-   - Inputs and trust status, matched recipes/extensions, ontology versions, validation/critic status, unresolved gaps, and human-review items
+When the model, runtime, tools or ontology change, rerun the fictional exercise. Compare the event times, the source for each claim and the omissions with the expected result. Record and resolve discrepancies before relying on new drafts.
 
-What is **not** a default SDK deliverable anymore:
+Keep provenance connected to the graph. A reviewer should be able to identify which action produced each finding and who or what performed it. Use a SPARQL query when it helps test a specific question, as in the [timeline exercise]({{ '/developers' | relative_url }}#run-the-timeline-query).
 
-- A separate UUID-only “skeleton” file — provenance scaffolding lives **inside** the JSON-LD graph produced by document processing and graph build
-- A mandatory SPARQL analytics suite (`.rq`) for every document — SPARQL still appears for **competency checks**, change proposals, and optional CAC Ontology example suites when you contribute to the ontology repository
+For consequential work, run the [SDK critic review]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/critic/RULES.md) and record its findings too. A reviewer should be able to trace each claim to the source and explain what the automated checks covered.
 
-When the task is consequential, also run the SDK **critic review** loop before treating the graph as final.
-
-The goal is that someone else can look at your graph and understand:
-
-- what was modeled
-- what source evidence supports it
-- whether it validated against CASE/UCO (and CAC when used)
-
-## How provenance stays connected (why this matters)
-
-In CAC Ontology, modeled claims should be explainable. That means the graph should retain enough provenance to answer:
-
-- What source said this?
-- Which step produced this triple?
-- Who/what performed the extraction?
-
-Use UCO/CASE patterns (for example, `Action` + `ProvenanceRecord`) so that:
-
-- graphs are fully connected (no isolated nodes)
-- assertions have evidence pointers and confidence
-- results can be validated with SHACL
-
-## Practical ways to start
-
-- Prefer the CASE/UCO SDK MCP server for discovery, recipes, document processing, and validation.
-- Start with one public document: `process_document_file` → route → build investigation graph → `validate_graph`.
-- Do not share until validation conforms (or unresolved warnings are explicitly accepted).
-- If the document reveals missing concepts, use the SDK change-proposal / extension workflow or open a GitHub Issue/PR.
-- When contributing an example back to CAC Ontology, you may also add a focused SPARQL analytics suite — that is optional, not required for every SDK modeling run.
-
-## Links
-
-- CASE/UCO SDK: https://github.com/vulnmaster/CASE-UCO-SDK
-- CAC Ontology v3.1.0 release: https://github.com/Project-VIC-International/CAC-Ontology/releases/tag/v3.1.0
-- Repository agent guide (supporting material): https://github.com/Project-VIC-International/CAC-Ontology/blob/main/agent.md
-- Examples (canonical): https://github.com/Project-VIC-International/CAC-Ontology/tree/main/examples_knowledge_graphs
-- SPARQL suites (canonical): https://github.com/Project-VIC-International/CAC-Ontology/tree/main/example_SPARQL_queries
-- Validation tooling: https://github.com/Project-VIC-International/CAC-Ontology/tree/main/testing
+Compare the result with the [full fictional graph]({{ '/examples/examples_knowledge_graphs/missing-child-response.ttl' | relative_url }}). Before proposing a missing term, check the [ontology reference]({{ site.cac_ontology.namespace }}/entities-az.html) and discuss the mapping with an [ontologist]({{ '/ontologists' | relative_url }}).

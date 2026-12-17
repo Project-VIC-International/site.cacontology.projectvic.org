@@ -1,0 +1,46 @@
+- title: Training
+  links:
+    - title: Investigators
+      url: /investigators
+    - title: Ontologists
+      url: /ontologists
+    - title: Developers
+      url: /developers
+    - title: CaseLinker
+      url: /caselinker
+    - title: SDK recipes
+      url: /developers/recipes
+    - title: Model with AI
+      url: /developers/ai-modeling
+- title: Ontology
+  links:
+    - title: Overview
+      url: /ontology
+    - title: Documentation
+      url: /ontology/documentation
+    - title: Versioning
+      url: /ontology/versioning
+    - title: Release history
+      url: /releases
+- title: Resources
+  links:
+    - title: Downloads
+      url: /resources/downloads
+    - title: Libraries and tools
+      url: /resources/libraries
+    - title: Presentations
+      url: /resources/presentations
+    - title: Publications
+      url: /resources/publications
+    - title: Reference materials
+      url: /resources/reference
+- title: Community
+  links:
+    - title: Adopters
+      url: /community/adopters
+    - title: Meetings
+      url: /community/meetings
+    - title: How to join
+      url: /community/join
+    - title: Contact
+      url: /contact

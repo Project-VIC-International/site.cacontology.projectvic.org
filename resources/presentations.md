@@ -1,60 +1,34 @@
 ---
 layout: default
 title: Presentations
+description: Use the overview video, slide deck and fictional timeline exercise to introduce CAC Ontology to a team.
 permalink: /resources/presentations
 ---
 
 # Presentations
 
-Conference presentations, talks, and webinars about CAC Ontology.
+## CAC Ontology overview
 
-## Featured Presentation
+[Watch the introduction on YouTube](https://youtu.be/{{ site.video_id }}) or [open the overview slides in Figma]({{ site.cac_ontology.presentation_url }}). The deck covers CAC Ontology, interoperability with CASE/UCO and Project VIC International's technology ecosystem. Pair it with the [release notes]({{ '/releases' | relative_url }}) for changes in v{{ site.cac_ontology.version }}.
 
-### CAC Ontology Overview
+## Teach a mixed group
 
-- **Format**: Figma presentation deck
-- **Link**: [Open presentation](https://www.figma.com/deck/sP6RILkazvPti5xx3DVqnl){:target="_blank" rel="noopener noreferrer"}
-- **About**: An overview of CAC Ontology, CASE/UCO interoperability, and Project VIC International's Technology Ecosystem direction built on this open semantic foundation.
+Give everyone the same [fictional case]({{ '/examples' | relative_url }}). Ask how long it took for a missing-child report to reach an officer after the child was discovered missing.
 
-## Upcoming Presentations
+1. Have [investigators]({{ '/investigators' | relative_url }}) identify the two timestamps that answer the question.
+2. Ask [ontologists]({{ '/ontologists' | relative_url }}) to show where each time belongs in the graph.
+3. Have [developers]({{ '/developers' | relative_url }}#run-the-timeline-query) check the result with SPARQL and demonstrate what happens if a link is missing.
 
-Information about upcoming presentations will be posted here.
+Compare the answers before moving on to more complex examples. Use the [meetings page]({{ '/community/meetings' | relative_url }}) for community sessions.
 
-## Past Presentations
+## Presentation topics
 
-- [CAC Ontology Overview](https://www.figma.com/deck/sP6RILkazvPti5xx3DVqnl){:target="_blank" rel="noopener noreferrer"} (Figma deck)
+For an introductory talk, pair the [overview]({{ '/getting-started' | relative_url }}) with a [case example]({{ '/examples' | relative_url }}). For a technical session, explore [architecture and CASE/UCO integration]({{ '/ontology' | relative_url }}), [AI-assisted modeling with the SDK's MCP server]({{ '/developers/ai-modeling' | relative_url }}), [recipes]({{ '/developers/recipes' | relative_url }}) or [SHACL validation]({{ '/examples' | relative_url }}#validation). Close with [ways to contribute]({{ '/community/join' | relative_url }}).
 
-Additional presentations and talks will be listed here as they become available.
+## Contributing presentations
 
-## Presentation Topics
+To share a talk, workshop or webinar for review, [open a GitHub issue](https://github.com/Project-VIC-International/CAC-Ontology/issues) or [contact the maintainers]({{ '/contact' | relative_url }}). Include the title, presenters, event, date, a brief description and a public link to the slides or recording if available.
 
-Presentations may cover:
+## Related resources
 
-- **Ontology Overview** - Introduction to CAC Ontology and its capabilities
-- **Use Cases** - Real-world applications and case studies
-- **Technical Details** - Architecture, design, and implementation
-- **Integration** - Working with CASE and UCO (including CASE/UCO 1.5.0)
-- **AI-Assisted Modeling** - CASE/UCO SDK, MCP server, and modeling recipes
-- **Validation** - SHACL validation and data quality
-- **Community** - Community development and contributions
-
-## Contributing Presentations
-
-If you have given a presentation about CAC Ontology:
-
-1. Contact the project maintainers through [GitHub Issues](https://github.com/Project-VIC-International/CAC-Ontology/issues) or [Contact page](/contact)
-2. Provide:
-   - Presentation title
-   - Presenter(s)
-   - Event/conference name
-   - Date
-   - Link to slides or recording (if available)
-   - Brief description
-
-3. Presentations will be reviewed and added to this page
-
-## Related Resources
-
-- [Publications](/resources/publications) - Research papers and articles
-- [Resources Overview](/resources) - Additional resources
-- [Community](/community) - Community events and meetings
+[Publications]({{ '/resources/publications' | relative_url }}) · [All resources]({{ '/resources' | relative_url }}) · [Community]({{ '/community' | relative_url }})

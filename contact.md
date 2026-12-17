@@ -6,13 +6,13 @@ permalink: /contact
 
 # Contact
 
-Get in touch with the CAC Ontology community and project maintainers.
+Get in touch with the CAC Ontology community and project maintainers. To ask about training or Project VIC’s [internal warrant return support]({{ '/developers/recipes' | relative_url }}#warrant-returns), describe your use case in general terms. Do not send case files, warrant returns or personal information.
 
 ## Email Support
 
 For questions about CAC Ontology or to join the CAC Ontology effort, please send an email to:
 
-**support@projectvic.zendesk.com**
+**[support@projectvic.zendesk.com](mailto:support@projectvic.zendesk.com)**
 
 This is the primary contact method for:
 - Joining the CAC Ontology effort
@@ -28,6 +28,7 @@ The primary channel for technical discussions, bug reports, and feature requests
 
 - **Repository**: [github.com/Project-VIC-International/CAC-Ontology](https://github.com/Project-VIC-International/CAC-Ontology)
 - **Issues**: [Report issues or ask questions](https://github.com/Project-VIC-International/CAC-Ontology/issues)
+- **Training site** — [Report a problem with this site](https://github.com/Project-VIC-International/site.cacontology.projectvic.org/issues)
 - **Discussions**: [Community discussions](https://github.com/Project-VIC-International/CAC-Ontology/discussions)
 
 ### Project VIC International
