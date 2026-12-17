@@ -20,7 +20,7 @@ The separate weekly [external link check](.github/workflows/links.yml) builds th
 ## Troubleshooting
 
 - If a build fails, review the first failing check. Refresh the lock deliberately with Bundler, review the changes and rerun the advisory and browser checks. Keep the lock's platform entries and checksums.
-- For styling problems, check the deployed `/assets/css/main.css` and its HTTP response. For domain problems, check the Pages source, `CNAME`, DNS and HTTPS status in repository settings.
+- For styling problems, check the exact stylesheet and script links in the deployed HTML. Jekyll adds a SHA-256 prefix to each URL through `_plugins/asset_versions.rb` so repeat visitors load updated files. The live check requests those same URLs without bypassing the cache. For domain problems, check the Pages source, `CNAME`, DNS and HTTPS status in repository settings.
 - If a published change must be reversed, revert the change through a reviewed pull request. Verify the resulting deployment and record the correction as a new patch release. Keep existing release tags intact.
 
 See [GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site) and [Jekyll](https://jekyllrb.com/docs/).

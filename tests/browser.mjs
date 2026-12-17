@@ -60,8 +60,10 @@ async function visit(path) {
     wait('Page.loadEventFired'),
     send('Page.navigate', { url: origin + path })
   ]);
-  assert.ok(await evaluate(() => document.querySelector('main h1') && document.styleSheets.length > 0),
-    'Missing page or stylesheet at ' + path);
+  assert.ok(await evaluate(() => document.querySelector('main h1') &&
+    getComputedStyle(document.querySelector('header')).backgroundColor === 'rgb(15, 23, 42)' &&
+    [...document.querySelectorAll('header nav')].filter(nav => nav.checkVisibility()).length === 1),
+    'Missing content or active styles at ' + path);
 }
 
 async function pressEscape() {
@@ -108,6 +110,8 @@ try {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: width === 360 });
     for (const path of pages) {
       await visit(path);
+      assert.ok(await evaluate(() => document.querySelector('footer .js-open-privacy-settings').checkVisibility()),
+        'Consent script did not initialize on ' + path);
       if (path === '/') {
         assert.ok(await evaluate(() => [...document.querySelectorAll('.timeline time')].every(
           time => time.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(time).lineHeight)))),

@@ -1,3 +1,7 @@
 # Preserve exact bytes of the published downloads on every platform.
 *.ttl -text
 *.rq -text
+
+# Keep content fingerprints reproducible across build platforms.
+*.css text eol=lf
+*.js text eol=lf

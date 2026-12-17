@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { globSync, readFileSync } from 'node:fs';
 
+import { checkAssetUrls } from './assets.mjs';
+
 const read = file => readFileSync(file, 'utf8');
 const config = read('_config.yml');
 const version = config.match(/^site_version: "([\d.]+)"$/m)[1];
@@ -46,6 +48,7 @@ const sitemap = read('_site/sitemap.xml');
 for (const file of globSync('**/*.html', { cwd: '_site' })) {
   const path = '/' + file.replace(/(?:^index|\/index)?\.html$/, '');
   const html = read('_site/' + file);
+  checkAssetUrls(html);
   pages.set(path, html);
   assert.ok(html.includes('name="referrer" content="strict-origin-when-cross-origin"'), path);
   const policy = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
