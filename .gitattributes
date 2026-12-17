@@ -1,0 +1,3 @@
+# Preserve exact bytes of the published downloads on every platform.
+*.ttl -text
+*.rq -text

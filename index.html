@@ -10,26 +10,27 @@ description: Learn to record, exchange and check investigation data with the Cri
   <div>
     <p class="eyebrow">Project &amp; training · v{{ site.site_version }}</p>
     <h1 id="project">Crimes Against Children Ontology</h1>
-    <p>CAC Ontology gives investigators, ontologists and developers a shared language for case records. Follow a fictional case from a witness sighting to a database entry.</p>
+    <p>Was the child last seen at the park or on the corner? CAC Ontology helps teams record who said what, when it happened and which source supports each detail.</p>
     <div class="actions">
       <a class="button" href="#training">Find your path</a>
-      <a class="button secondary" href="{{ cac.namespace }}/">Browse the reference ↗</a>
+      <a class="button secondary" href="{{ '/caselinker' | relative_url }}">Try CaseLinker</a>
     </div>
   </div>
   <figure class="timeline">
     <figcaption>Missing child <span>Fictional case</span></figcaption>
     <ol>
-      <li><time>15:05</time> Witness sees the child</li>
-      <li><time>15:40</time> Child discovered missing</li>
-      <li><time>16:18</time> Officer receives the report</li>
-      <li><time>16:31</time> Officer makes an NCIC entry</li>
+      <li><time datetime="2026-09-01T15:05:00-04:00">15:05</time> Witness sees the child</li>
+      <li><time datetime="2026-09-01T15:40:00-04:00">15:40</time> Child discovered missing</li>
+      <li><time datetime="2026-09-01T16:18:00-04:00">16:18</time> Officer receives the report</li>
+      <li><time datetime="2026-09-01T16:31:00-04:00">16:31</time> Officer enters the US missing-person record</li>
     </ol>
-    <a href="{{ '/investigators#reconstruct-the-timeline' | relative_url }}">Which times belong in the handoff? →</a>
+    <a href="{{ '/investigators#reconstruct-the-timeline' | relative_url }}">Which times belong in the handoff? <span aria-hidden="true">→</span></a>
   </figure>
 </section>
 
 <section id="training" aria-labelledby="get-started-heading">
   <h2 id="get-started-heading">Choose your training</h2>
+  <p>New to the project? <a href="{{ '/getting-started' | relative_url }}">Start with the basics</a> or <a href="{{ cac.namespace }}/">browse the term dictionary <span aria-hidden="true">↗</span><span class="sr-only"> (external site)</span></a>.</p>
   <div class="cards">
     <article class="card">
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9"/><path d="M13 8v5l3 2M20 20l8 8"/></svg>
@@ -64,6 +65,12 @@ description: Learn to record, exchange and check investigation data with the Cri
   </div>
 </section>
 
+<section class="join" aria-labelledby="case-title">
+  <h2 id="case-title">Ask a question about published cases</h2>
+  <p>Try <a href="{{ '/caselinker' | relative_url }}">CaseLinker in your browser</a>. Find Florida cases that began with a CyberTip, compare the platforms mentioned and check the passages behind an answer. CaseLinker draws on public agency and court records. Never enter private or active case information.</p>
+  <p><a href="{{ '/caselinker#try-a-question' | relative_url }}">Ask in plain language</a> · <a href="{{ '/caselinker#follow-the-source' | relative_url }}">Trace a source</a> · <a href="{{ '/developers#query-caselinker-with-an-agent' | relative_url }}">Query with an SDK agent</a></p>
+</section>
+
 <section class="overview" aria-labelledby="watch-overview-heading">
   <div>
     <h2 id="watch-overview-heading">Watch the overview</h2>
@@ -71,21 +78,22 @@ description: Learn to record, exchange and check investigation data with the Cri
     <p><a href="{{ cac.presentation_url }}">Open the presentation</a> · <a href="{{ '/getting-started' | relative_url }}">Read the getting started guide</a></p>
   </div>
   <div class="video-embed" data-consent-category="media" data-youtube-id="{{ site.video_id | escape }}">
-    <p>To play the introduction here, enable embedded media in privacy settings.</p>
-    <button type="button" class="js-open-privacy-settings" aria-haspopup="dialog">Video privacy settings</button>
-    <a href="https://youtu.be/{{ site.video_id | escape }}">Watch on YouTube ↗</a>
+    <p>To play the video here, allow YouTube in privacy settings. You can also watch it on YouTube.</p>
+    <button type="button" class="js-open-privacy-settings" hidden aria-haspopup="dialog">Video privacy settings</button>
+    <a href="https://youtu.be/{{ site.video_id | escape }}">Watch on YouTube <span aria-hidden="true">↗</span><span class="sr-only"> (external site)</span></a>
   </div>
 </section>
 
 <section aria-labelledby="latest-release-heading">
   <h2 id="latest-release-heading">What changed in v{{ cac.version }}</h2>
-  <p>Model missing-child response, record the evidence behind an analytic claim and distinguish coerced participation from other roles. If you use a previous release, check your terms and validation rules before migrating.</p>
-  <p><a href="{{ '/releases' | relative_url }}">Read release notes and history</a> · <a href="{{ repo }}/releases/tag/v{{ cac.version }}">Get the GitHub release</a> · <a href="{{ cac.namespace }}/statistics.html">View coverage</a></p>
+  <p>Teams can now record the steps in a missing-child response, link an analyst’s conclusions to the evidence and describe when someone was coerced into participating.</p>
+  <p><a href="{{ '/releases' | relative_url }}">Read release notes and history</a></p>
+  <p><strong>For technical staff</strong> · <a href="{{ repo }}/releases/tag/v{{ cac.version }}">Get the GitHub release</a> · <a href="{{ cac.namespace }}/statistics.html">View coverage</a></p>
 </section>
 
 <section aria-labelledby="key-features-heading">
-  <h2 id="key-features-heading">Build with the CASE/UCO SDK</h2>
-  <p>Project VIC supports the <a href="{{ cac.sdk_url }}">CASE/UCO SDK</a> for adopters. Start with <a href="{{ '/developers/recipes' | relative_url }}">modeling recipes for CyberTips, hotline referrals and missing-child investigations</a>. Check the SDK’s bundled vocabulary before validating against CAC v{{ cac.version }}.</p>
+  <h2 id="key-features-heading">For developers building with the CASE/UCO SDK</h2>
+  <p>Project VIC supports the <a href="{{ cac.sdk_url }}">CASE/UCO SDK</a> for adopters. Start with <a href="{{ '/developers/recipes' | relative_url }}">modeling recipes for CyberTips, hotline referrals and missing-child investigations</a>. The <a href="{{ '/developers#validation' | relative_url }}">validation guide</a> explains which CAC version to check.</p>
   <p>Project VIC also uses an <a href="{{ '/developers/recipes#warrant-returns' | relative_url }}">internal edition for warrant returns</a> to help adopters turn provider data into CASE/UCO/CAC Ontology knowledge graphs.</p>
 </section>
 
@@ -95,7 +103,7 @@ description: Learn to record, exchange and check investigation data with the Cri
   <details>
     <summary id="language-encoded-heading">How does the language of a case become a graph?</summary>
     <p>A <strong>namespace</strong> identifies a vocabulary. A <strong>class</strong> describes a kind of thing, such as a missing-child report. A <strong>property</strong> connects that report to the child or records a time. <strong>SHACL</strong> rules check the structure of these records. Reviewers still need the original sources to decide whether a claim is supported.</p>
-    <p>The <a href="{{ '/ontology' | relative_url }}">semantic spine</a> connects events, roles and phases across modules. CAC extends the Cyber-investigation Analysis Standard Expression (CASE) and Unified Cyber Ontology (UCO) at {{ cac.case_uco_version }}, with gUFO {{ cac.gufo_version }} as a foundation. See the Linux Foundation’s <a href="https://cyberdomainontology.org/">Cyber Domain Ontology project</a> and <a href="{{ '/ontology/versioning' | relative_url }}">how identifiers and versions work</a>.</p>
+    <p>The <a href="{{ '/ontology' | relative_url }}">semantic spine</a> is a shared set of definitions that connects events, roles and phases across modules. CAC extends the Cyber-investigation Analysis Standard Expression (CASE) and Unified Cyber Ontology (UCO) at {{ cac.case_uco_version }}, with gUFO {{ cac.gufo_version }} as a foundation. See the Linux Foundation’s <a href="https://cyberdomainontology.org/">Cyber Domain Ontology project</a> and <a href="{{ '/ontology/versioning' | relative_url }}">how identifiers and versions work</a>.</p>
   </details>
 </section>
 

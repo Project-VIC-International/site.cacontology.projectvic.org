@@ -1,15 +1,21 @@
 <header>
+  {% capture training_link %}
+    <a href="{{ '/#training' | relative_url }}"{% if training_sections contains segments[1] %} aria-current="location"{% endif %}>Training</a>
+  {% endcapture %}
+  {% capture dictionary_link %}
+    <a href="{{ site.cac_ontology.namespace }}/">Term dictionary <span aria-hidden="true">↗</span><span class="sr-only"> (external site)</span></a>
+  {% endcapture %}
   <div class="wrap">
     <a class="brand" href="{{ '/' | relative_url }}">Project VIC / CAC Ontology <span class="version">v{{ site.site_version }}</span></a>
     <nav aria-label="Primary" class="primary">
-      <a href="{{ '/#training' | relative_url }}">Training</a>
+      {{ training_link }}
       {% include navigation.html %}
-      <a href="{{ site.cac_ontology.namespace }}/">Reference ↗</a>
+      {{ dictionary_link }}
       <a class="donate" href="{{ site.donation_url }}">Donate</a>
     </nav>
     <nav aria-label="Primary" class="compact">
-      <a href="{{ '/#training' | relative_url }}">Training</a>
-      <a href="{{ site.cac_ontology.namespace }}/">Reference ↗</a>
+      {{ training_link }}
+      {{ dictionary_link }}
       <details>
         <summary>More</summary>
         <div>

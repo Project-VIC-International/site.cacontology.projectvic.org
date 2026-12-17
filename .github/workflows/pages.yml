@@ -51,6 +51,8 @@ jobs:
           node-version: 'lts/*'
       - name: Check locked gems against current advisories
         run: bundle exec bundle-audit check --update
+      - name: Check pinned Python packages against current advisories
+        run: node tests/advisories.mjs
       - name: Build production site
         run: bundle exec jekyll build --strict_front_matter --trace
       - name: Check pages, links and downloads

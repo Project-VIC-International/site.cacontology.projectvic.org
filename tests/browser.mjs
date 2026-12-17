@@ -1,4 +1,4 @@
-// Run after the production Jekyll build with Node 24 and Chrome on Linux.
+// Run after the production Jekyll build with Node LTS and Chrome on Linux.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { EventEmitter, once } from 'node:events';
@@ -9,7 +9,7 @@ import { extname, join } from 'node:path';
 
 // Serve only built files and support the extensionless permalinks used by Pages.
 const files = new Set(globSync('**/*', { cwd: '_site', exclude: ['**/.*'] }));
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const server = createServer((req, res) => {
   const path = req.url.split('?')[0].slice(1) || 'index.html';
   const file = [path + '.html', path + '/index.html', path].find(f => files.has(f) && types[extname(f)]);
@@ -61,18 +61,39 @@ async function visit(path) {
     'Missing page or stylesheet at ' + path);
 }
 
+async function pressEscape() {
+  for (const type of ['keyDown', 'keyUp']) {
+    await send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  }
+}
+
 try {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   ({ sessionId } = await send('Target.attachToTarget', { targetId, flatten: true }));
-  await send('Page.enable');
   const external = [];
+  const errors = [];
+  events.on('Runtime.exceptionThrown', ({ params: { exceptionDetails: e } }) => {
+    errors.push(e.exception?.description || e.text);
+  });
+  events.on('Runtime.consoleAPICalled', ({ params: { type, args } }) => {
+    if (type === 'error') errors.push(args.map(arg => arg.description || arg.value).join(' '));
+  });
+  events.on('Log.entryAdded', ({ params: { entry } }) => {
+    // Intentionally blocked vendor traffic and Chrome's automatic favicon lookup are expected.
+    if (entry.level !== 'error' || (entry.source === 'network' &&
+      (external.includes(entry.url) || entry.url === origin + '/favicon.ico'))) return;
+    errors.push(entry.text + ' ' + (entry.url || ''));
+  });
+  await send('Page.enable');
+  await send('Runtime.enable');
+  await send('Log.enable');
   events.on('Fetch.requestPaused', ({ params: { requestId, request } }) => {
     if (new URL(request.url).origin === origin) {
       void send('Fetch.continueRequest', { requestId });
     } else {
       external.push(request.url);
       void send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' })
-        .then(() => events.emit('requestBlocked', request.url));
+        .then(() => events.emit('blocked:' + new URL(request.url).hostname, request.url));
     }
   });
   await send('Fetch.enable');
@@ -95,10 +116,12 @@ try {
           const link = menu.querySelector('a[href="/examples"]');
           if (link.checkVisibility()) return false;
           menu.querySelector('summary').click();
-          const reachable = link.checkVisibility();
-          menu.querySelector('summary').click();
-          return reachable && !link.checkVisibility();
-        }), 'Compact navigation does not open and close');
+          link.focus();
+          return link.checkVisibility() && document.activeElement === link;
+        }), 'Compact navigation does not open');
+        await pressEscape();
+        assert.ok(await evaluate(() => !document.querySelector('.compact details').open &&
+          document.activeElement === document.querySelector('.compact summary')), 'Compact menu Escape and focus');
       }
       if (width === 360) {
         const { ids, links } = await evaluate(() => ({
@@ -114,6 +137,15 @@ try {
       }
       const actual = await evaluate(() => document.documentElement.scrollWidth);
       assert.ok(actual <= width, `${path} spans ${actual}px at ${width}px`);
+      assert.ok(await evaluate(() => Array.from(document.querySelectorAll('main table')).every(table => {
+        const region = table.closest('[role="region"][tabindex="0"]');
+        if (!region?.getAttribute('aria-label')?.trim()) return false;
+        if (!table.checkVisibility()) return true;
+        region.focus({ preventScroll: true });
+        if (document.activeElement !== region) return false;
+        return region.scrollWidth <= region.clientWidth || ['auto', 'scroll'].includes(getComputedStyle(region).overflowX);
+      })), `Inaccessible table on ${path} at ${width}px`);
+      assert.deepEqual(errors, [], `Browser errors on ${path} at ${width}px`);
     }
     console.log(`Checked ${pages.length} pages at ${width}px`);
   }
@@ -136,6 +168,15 @@ try {
   await visit('/');
   const paths = await evaluate(links);
   for (const role of ['/investigators', '/ontologists', '/developers']) assert.ok(paths.includes(role), role);
+  await send('Emulation.setScriptExecutionDisabled', { value: true });
+  await visit('/');
+  assert.ok(await evaluate(() => {
+    const controls = document.querySelectorAll('.js-open-privacy-settings, #consent-banner');
+    return controls.length >= 3 && [...controls].every(element => !element.checkVisibility()) &&
+      document.querySelector('a[href^="https://youtu.be/"]')?.checkVisibility() && !document.querySelector('iframe');
+  }), 'With scripting off, keep the direct video link and hide the inactive controls');
+  await send('Emulation.setScriptExecutionDisabled', { value: false });
+  await visit('/');
   assert.ok(await evaluate(() => document.querySelector('#consent-banner').checkVisibility()));
   await evaluate(() => document.querySelector('#consent-reject').click());
   await visit('/');
@@ -150,8 +191,7 @@ try {
   });
   assert.ok(await evaluate(() => document.querySelector('#consent-settings').matches(':modal')),
     'Video settings should open as a modal dialog');
-  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await pressEscape();
   assert.ok(await evaluate(() => !document.querySelector('#consent-settings').open), 'Escape did not dismiss the dialog');
   assert.ok(await evaluate(() => document.activeElement === document.querySelector('.video-embed button')),
     'Escape did not return focus to the video button');
@@ -164,7 +204,7 @@ try {
     return document.querySelector('.video-embed iframe')?.src || null;
   };
   // Wait for Chrome to acknowledge the block before reloading the same page.
-  const blocked = wait('requestBlocked');
+  const blocked = wait('blocked:www.youtube-nocookie.com');
   const url = await evaluate(toggleMedia);
   assert.match(url, /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}(?:\?|$)/);
   assert.equal((await blocked)[0], url);
@@ -173,10 +213,22 @@ try {
   assert.ok(external.length && external.every(request => request === url), 'Unexpected request with media consent');
   const count = external.length;
   assert.equal(await evaluate(toggleMedia), null, 'Video still present after revocation');
+  assert.ok(await evaluate(() => document.querySelector('#consent-status').textContent.trim()),
+    'Saving the settings must announce a status');
   await visit('/');
   assert.ok(await evaluate(() => !document.querySelector('iframe')));
   assert.equal(external.length, count, 'Third-party request after revocation');
-  console.log('Verified training paths, default privacy, rejection, media opt-in and withdrawal');
+  // Observe outgoing requests without allowing any of the vendor code to run.
+  await evaluate(() => localStorage.removeItem('cac_consent_v1'));
+  await visit('/');
+  const hosts = ['www.googletagmanager.com', 'static.zdassets.com', 'www.youtube-nocookie.com'];
+  const blockedAll = Promise.all(hosts.map(host => wait('blocked:' + host)));
+  await evaluate(() => document.querySelector('#consent-accept-all').click());
+  await blockedAll;
+  assert.deepEqual(external.slice(count).map(request => new URL(request).hostname).sort(), hosts.sort(),
+    'Unexpected third-party request with all optional services enabled');
+  assert.deepEqual(errors, [], 'Browser errors during privacy and keyboard checks');
+  console.log('Verified training paths, keyboard access, JS-off fallback, rejection, opt-in and withdrawal');
 } finally {
   server.close();
   server.closeAllConnections();

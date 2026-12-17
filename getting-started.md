@@ -20,7 +20,7 @@ The Crimes Against Children (CAC) Ontology gives each of these facts a distinct 
 - **[Ontologists]({{ '/ontologists' | relative_url }})** map each fact to a term, check the source and choose the appropriate validation rule.
 - **[Developers]({{ '/developers' | relative_url }})** query the example graph, test a missing link and build a mapping with [CASE/UCO SDK recipes]({{ '/developers/recipes' | relative_url }}).
 
-For a group introduction, open the [CAC Ontology presentation]({{ cac.presentation_url }}).
+For a group introduction, open the [CAC Ontology presentation]({{ cac.presentation_url }}). For a separate browser exercise, [use CaseLinker to query published records]({{ '/caselinker' | relative_url }}) and trace an answer to its source. Keep private and active case information out of CaseLinker.
 
 ## What is CAC Ontology?
 
@@ -35,6 +35,8 @@ CAC Ontology describes investigations, reporting, legal processes, offender beha
 - **SPARQL** (`.rq`) lets you ask a question across the graph, such as when an officer received a report.
 - **SHACL** describes checks on the graph, such as whether a required date has the right type. A reviewer still needs to compare each statement with its source.
 
+Look up unfamiliar terms in the [CAC Ontology glossary]({{ source }}/docs/glossary.md).
+
 ## Key concepts
 
 ### Namespace
@@ -43,15 +45,17 @@ A namespace identifies a vocabulary. A prefix is shorthand for it. In the exampl
 
 ### Ontology structure
 
-The **semantic spine** groups concepts by kind, including events, roles and phases. Domain modules describe more specific concepts, such as a missing-child report. Bridges connect the spine to external standards.
+The **semantic spine** groups concepts by kind, including events, roles and phases. Domain modules describe more specific concepts, such as a missing-child report. **Bridges** show how these concepts correspond to terms in other standards.
 
 The [module guide]({{ '/ontology' | relative_url }}) groups the vocabulary by subject, from hotline intake and international coordination to exploitation patterns, specialized investigations, technical support, victim services and task force management.
 
 ## Quick start
 
+**For developers and ontologists.** The next steps use code and a command line. Investigators and analysts can go straight to the [handoff exercise]({{ '/investigators' | relative_url }}) or [browse examples]({{ '/examples' | relative_url }}) without installing anything.
+
 ### Basic usage
 
-Read this excerpt from the [fictional response graph]({{ source }}/examples_knowledge_graphs/missing-child-response.ttl). It shows the report and two timestamps. The full file also identifies the child, the officer, the witness sighting and the later file entry.
+This excerpt from the [fictional response graph]({{ source }}/examples_knowledge_graphs/missing-child-response.ttl) shows the report and two timestamps. It omits required details, including the link to the child. Use the full file for validation.
 
 ```turtle
 @prefix ex: <https://example.org/missing-child/> .

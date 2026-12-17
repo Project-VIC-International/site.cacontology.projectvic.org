@@ -5,6 +5,7 @@
     --link: #1e293b;
     --pale: #e2e8f0;
     --line: #cbd5e1;
+    --edge: #64748b;
     --wash: #f8fafc;
     --accent: #ff7a1a;
     font: 100%/1.6 Inter, system-ui, sans-serif;
@@ -53,14 +54,14 @@ p { max-width: 78ch; }
     font-weight: 710;
     letter-spacing: .075em;
     text-transform: uppercase;
-    color: var(--muted);
 }
-.eyebrow { margin: 0 0 .65rem; }
+.eyebrow { color: var(--muted); margin: 0 0 .65rem; }
 .version {
     display: inline-block;
     border-radius: .3rem;
     padding: .2rem .55rem;
-    background: var(--pale);
+    background: var(--link);
+    color: var(--accent);
     letter-spacing: .045em;
 }
 
@@ -73,11 +74,14 @@ header .wrap, footer .wrap, header nav, .actions, .brand {
 }
 header .wrap { padding-block: 1rem; }
 .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: -.02em; gap: .5rem; }
-.version { color: var(--accent); background: #1e293b; }
-header nav { gap: .25rem 1rem; font-size: .94rem; margin-left: auto; }
+header nav { gap: .15rem .85rem; font-size: .94rem; margin-left: auto; }
 header a { color: inherit; text-decoration: none; padding-block: .35rem; }
-header a:hover, header nav [aria-current="page"] { color: var(--accent); text-decoration: underline; }
-header nav [aria-current="page"] { text-decoration-thickness: .15rem; }
+header a:hover, header nav [aria-current], .compact details:has([aria-current]) summary {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+header nav [aria-current] { text-decoration-thickness: .15rem; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 footer .wrap { padding-block: 1.5rem; justify-content: space-between; }
 
@@ -105,11 +109,13 @@ button, .button.secondary { background: white; color: var(--link); }
 button:hover, .button:hover { color: var(--ink); background: var(--accent); }
 
 /* Project navigation */
-header nav { gap: .15rem .95rem; }
 .compact { display: none; }
+.breadcrumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .5rem; }
 .donate { border: 1px solid var(--accent); padding: .2rem .65rem; border-radius: .4rem; }
 .donate:hover { background: var(--accent); color: var(--ink); }
 footer .wrap { align-items: start; gap: 1.6rem 3rem; }
+footer .lockup { padding: 1rem; }
+footer .lockup img { display: block; }
 footer nav, aside nav { display: grid; justify-items: start; gap: .3rem; }
 footer .eyebrow, aside .eyebrow { margin-bottom: .25rem; }
 footer button { font-size: inherit; padding: .25rem .65rem; margin-top: .25rem; }
@@ -158,12 +164,12 @@ footer button { font-size: inherit; padding: .25rem .65rem; margin-top: .25rem; 
     display: flex;
     flex-direction: column;
     align-items: start;
-    border: 1px solid #94a3b8;
+    border: 1px solid var(--edge);
     border-radius: .75rem;
     padding: 1.35rem;
 }
 .card:focus-within, .card:hover { background: var(--wash); border-color: var(--ink); }
-.card svg { width: 2rem; height: 2rem; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; stroke-width: 2; fill: none; }
+.card svg { width: 2rem; height: 2rem; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.5; fill: none; }
 .card svg circle { fill: #ffebdc; }
 .card h3 { margin: .8rem 0 0; font-size: 1.24rem; }
 .card h3 a { text-decoration: none; }
@@ -171,7 +177,7 @@ footer button { font-size: inherit; padding: .25rem .65rem; margin-top: .25rem; 
 .card p { margin: .7rem 0 1.2rem; color: var(--muted); }
 .card ul { margin: auto 0 0; padding: 0; list-style: none; font-size: .95rem; }
 .card li + li { margin-top: .38rem; }
-.card li::before { content: "→"; margin-right: .55rem; color: var(--muted); }
+.card li::before { content: "→" / ""; margin-right: .55rem; color: var(--muted); }
 .overview { grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); margin-block: 2.5rem; padding-block: 2rem; }
 .overview h2, .join h2, dialog h2 { margin-top: 0; }
 .video-embed {
@@ -211,9 +217,13 @@ code, pre { font: .92rem/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace
 code { background: var(--wash); }
 pre { padding: 1rem; white-space: pre-wrap; background: var(--wash); border: 1px solid var(--pale); border-radius: .45rem; }
 blockquote { margin-inline: 0; border-left: .25rem solid var(--accent); padding: .1rem 1.25rem; background: var(--wash); }
-table { border-collapse: collapse; width: 100%; text-align: left; font-size: .95rem; }
+.table-scroll { max-width: 100%; overflow-x: auto; margin-block: 1rem; }
+table { border-collapse: collapse; width: 100%; text-align: left; font-size: .95rem; overflow-wrap: normal; }
+table:has(th:nth-child(3)) { min-width: 30rem; }
+table:has(th:nth-child(4)) { min-width: 43rem; }
 th, td { padding: .75rem; vertical-align: top; border-top: 1px solid var(--line); }
 th { background: var(--wash); }
+td code { display: inline-block; width: max-content; max-width: 25rem; overflow-wrap: anywhere; }
 tr:hover { background: var(--wash); }
 hr { border: 0; border-top: 1px solid var(--line); }
 details { border-block: 1px solid var(--line); padding-block: .65rem; margin-block: 1rem; }
@@ -271,7 +281,7 @@ dialog input { width: 1.1rem; height: 1.1rem; margin-right: .4rem; vertical-alig
         width: min(100%, 18rem);
         display: grid;
         background: var(--ink);
-        border: 1px solid var(--muted);
+        border: 1px solid var(--edge);
         border-radius: .5rem;
         padding: .65rem 1.25rem;
         box-shadow: 0 .65rem 1.25rem #0f172a25;
@@ -298,4 +308,7 @@ dialog input { width: 1.1rem; height: 1.1rem; margin-right: .4rem; vertical-alig
 @media print {
     aside, header .compact, header nav, footer, #consent-banner, .video-embed { display: none; }
     .lesson { display: block; }
+    .table-scroll { overflow: visible; }
+    .table-scroll table { min-width: 0; overflow-wrap: anywhere; }
+    td code { display: inline; }
 }

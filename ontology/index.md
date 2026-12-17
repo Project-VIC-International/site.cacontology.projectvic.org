@@ -17,7 +17,7 @@ Start with the question your data needs to answer. The [missing-child module]({{
 
 ## Overview
 
-CAC Ontology v{{ cac.version }} ships **53 ontology and alignment files** and **50 SHACL shape files**. The [file catalog]({{ source }}/docs/CAC-Ontology-List) maps modules to the files that check them. Some modules share checks or have several sets of shapes.
+A class describes a kind of thing, such as a report. A property records a detail or connects one record to another. The [v{{ cac.version }} reference]({{ cac.namespace }}/statistics.html) lists **{{ cac.classes }} classes** and **{{ cac.properties }} properties**. [Browse topics by subject](#ontology-modules) or [find the source files](#validation-components).
 
 ## Where the canonical ontology lives
 
@@ -25,92 +25,153 @@ Use the [tagged ontology and shapes]({{ repo }}/tree/v{{ cac.version }}/ontology
 
 ## Ontology modules
 
+Choose a subject below to see its terms and definitions. Technical staff can also [review the shared structure](#semantic-spine-and-bridges) and [look up a source filename](#validation-components).
+
+### Core framework
+
+- [Investigations and actions]({{ cac.namespace }}/#root-terms)
+- [Phases and time]({{ cac.namespace }}/temporal/)
+- [Hotline intake and referral]({{ cac.namespace }}/hotlines/)
+- [US NCMEC reports and CyberTips]({{ cac.namespace }}/us/ncmec/)
+- [Case management]({{ cac.namespace }}/case-management/)
+- [Integration patterns]({{ cac.namespace }}/integration-patterns/)
+
+### International coordination and global frameworks
+
+- [Cross-border operations]({{ cac.namespace }}/international/)
+- [Partnerships]({{ cac.namespace }}/partnerships/)
+- [Professional training]({{ cac.namespace }}/training/)
+- [Prevention programs]({{ cac.namespace }}/prevention/)
+- [Legal harmonization]({{ cac.namespace }}/legal-harmonization/)
+- [US federal law]({{ cac.namespace }}/usa-federal-law/)
+- [US legislation]({{ cac.namespace }}/usa-legislative/)
+
+### Criminal activities and contexts
+
+- [Production of child sexual abuse material]({{ cac.namespace }}/production/)
+- [Custody and positions of trust]({{ cac.namespace }}/custodial/)
+- [Online grooming]({{ cac.namespace }}/grooming/)
+- [Sexual extortion]({{ cac.namespace }}/sextortion/)
+- [Athletic settings]({{ cac.namespace }}/athletic/)
+- [Educational settings]({{ cac.namespace }}/educational/)
+- [Institutional settings]({{ cac.namespace }}/institutional-exploitation/)
+- [Sadistic online exploitation]({{ cac.namespace }}/soe/)
+- [Sex trafficking]({{ cac.namespace }}/trafficking/)
+- [Recruitment networks]({{ cac.namespace }}/recruitment-networks/)
+- [Street recruitment]({{ cac.namespace }}/street/)
+- [Extremist enterprises]({{ cac.namespace }}/extremist-enterprises/)
+- [Law enforcement corruption]({{ cac.namespace }}/law-enforcement-corruption/)
+
+### Specialized investigations
+
+- [Missing-child response]({{ cac.namespace }}/missing-child/)
+- [Stranger abduction]({{ cac.namespace }}/abduction/)
+- [Undercover operations]({{ cac.namespace }}/undercover/)
+- [Physical evidence]({{ cac.namespace }}/physical/)
+- [Tactical operations]({{ cac.namespace }}/tactical/)
+- [Multi-jurisdictional operations]({{ cac.namespace }}/multi-jurisdiction/)
+- [Investigation coordination]({{ cac.namespace }}/investigation-coordination/)
+- [Asset forfeiture]({{ cac.namespace }}/asset-forfeiture/)
+
+### Technical support and analysis
+
+- [Digital forensics]({{ cac.namespace }}/forensics/)
+- [Detection and classification]({{ cac.namespace }}/detection/)
+- [Analytic claims]({{ cac.namespace }}/claims/)
+- [Communication findings]({{ cac.namespace }}/communications/)
+- [Knowledge synthesis]({{ cac.namespace }}/synthesis/)
+- [AI-generated content]({{ cac.namespace }}/ai-csam/)
+- [Platforms and service providers]({{ cac.namespace }}/platforms/)
+- [Platform infrastructure]({{ cac.namespace }}/infrastructure/)
+
+### Victim services and task force management
+
+- [Victim impact and recovery]({{ cac.namespace }}/victim-impact/)
+- [Changes to statements]({{ cac.namespace }}/recantation/)
+- [Task forces]({{ cac.namespace }}/taskforce/)
+- [Specialized units]({{ cac.namespace }}/specialized-units/)
+- [Analyst wellbeing]({{ cac.namespace }}/analyst-wellbeing/)
+- [Legal outcomes and sentencing]({{ cac.namespace }}/legal-outcomes/)
+- [Sex offender registries]({{ cac.namespace }}/sex-offender-registry/)
+
 ### Semantic spine and bridges
 
 The [semantic spine]({{ cac.namespace }}/core/) in `cacontology-core-spine.ttl` provides a common hierarchy rooted at `cac-core:Entity`. It distinguishes enduring entities, events, situations, roles and phases. The [spine shapes]({{ source }}/ontology/cacontology-core-spine-shapes.ttl) check constraints on these concepts.
 
 Three bridge files connect the spine to external standards. The [architecture guide]({{ source }}/docs/architecture.md) explains how the layers work together.
 
-- [CASE]({{ cac.namespace }}/bridge/case/) · `cacontology-bridge-case.ttl`
-- [UCO]({{ cac.namespace }}/bridge/uco/) · `cacontology-bridge-uco.ttl`
-- [gUFO]({{ cac.namespace }}/bridge/gufo/) · `cacontology-bridge-gufo.ttl`
-
-The following six groups organize the domain files by subject. Each link opens the term reference. The filename alongside it identifies the corresponding source in the release.
-
-### Core framework
-
-- [Investigations and actions]({{ cac.namespace }}/#root-terms) · `cacontology-core.ttl`
-- [Phases and time]({{ cac.namespace }}/temporal/) · `cacontology-temporal.ttl`
-- [Hotline intake and referral]({{ cac.namespace }}/hotlines/) · `cacontology-hotlines.ttl`
-- [NCMEC reports and CyberTips]({{ cac.namespace }}/us/ncmec/) · `cacontology-us-ncmec.ttl`
-- [Case management]({{ cac.namespace }}/case-management/) · `cacontology-case-management.ttl`
-- [Integration patterns]({{ cac.namespace }}/integration-patterns/) · `cacontology-integration-patterns.ttl`
-
-### International coordination and global frameworks
-
-- [Cross-border operations]({{ cac.namespace }}/international/) · `cacontology-international.ttl`
-- [Partnerships]({{ cac.namespace }}/partnerships/) · `cacontology-partnerships.ttl`
-- [Professional training]({{ cac.namespace }}/training/) · `cacontology-training.ttl`
-- [Prevention programs]({{ cac.namespace }}/prevention/) · `cacontology-prevention.ttl`
-- [Legal harmonization]({{ cac.namespace }}/legal-harmonization/) · `cacontology-legal-harmonization.ttl`
-- [US federal law]({{ cac.namespace }}/usa-federal-law/) · `cacontology-usa-federal-law.ttl`
-- [US legislation]({{ cac.namespace }}/usa-legislative/) · `cacontology-usa-legislative.ttl`
-
-### Criminal activities and contexts
-
-- [Production of child sexual abuse material]({{ cac.namespace }}/production/) · `cacontology-production.ttl`
-- [Custody and positions of trust]({{ cac.namespace }}/custodial/) · `cacontology-custodial.ttl`
-- [Online grooming]({{ cac.namespace }}/grooming/) · `cacontology-grooming.ttl`
-- [Sexual extortion]({{ cac.namespace }}/sextortion/) · `cacontology-sextortion.ttl`
-- [Athletic settings]({{ cac.namespace }}/athletic/) · `cacontology-athletic-exploitation.ttl`
-- [Educational settings]({{ cac.namespace }}/educational/) · `cacontology-educational-exploitation.ttl`
-- [Institutional settings]({{ cac.namespace }}/institutional-exploitation/) · `cacontology-institutional-exploitation.ttl`
-- [Sadistic online exploitation]({{ cac.namespace }}/soe/) · `cacontology-sadistic-online-exploitation.ttl`
-- [Sex trafficking]({{ cac.namespace }}/trafficking/) · `cacontology-sex-trafficking.ttl`
-- [Recruitment networks]({{ cac.namespace }}/recruitment-networks/) · `cacontology-recruitment-networks.ttl`
-- [Street recruitment]({{ cac.namespace }}/street/) · `cacontology-street-recruitment.ttl`
-- [Extremist enterprises]({{ cac.namespace }}/extremist-enterprises/) · `cacontology-extremist-enterprises.ttl`
-- [Law enforcement corruption]({{ cac.namespace }}/law-enforcement-corruption/) · `cacontology-law-enforcement-corruption.ttl`
-
-### Specialized investigations
-
-- [Missing-child response]({{ cac.namespace }}/missing-child/) · `cacontology-missing-child.ttl`
-- [Stranger abduction]({{ cac.namespace }}/abduction/) · `cacontology-stranger-abduction.ttl`
-- [Undercover operations]({{ cac.namespace }}/undercover/) · `cacontology-undercover.ttl`
-- [Physical evidence]({{ cac.namespace }}/physical/) · `cacontology-physical-evidence.ttl`
-- [Tactical operations]({{ cac.namespace }}/tactical/) · `cacontology-tactical.ttl`
-- [Multi-jurisdictional operations]({{ cac.namespace }}/multi-jurisdiction/) · `cacontology-multi-jurisdiction.ttl`
-- [Investigation coordination]({{ cac.namespace }}/investigation-coordination/) · `cacontology-investigation-coordination.ttl`
-- [Asset forfeiture]({{ cac.namespace }}/asset-forfeiture/) · `cacontology-asset-forfeiture.ttl`
-
-### Technical support and analysis
-
-- [Digital forensics]({{ cac.namespace }}/forensics/) · `cacontology-forensics.ttl`
-- [Detection and classification]({{ cac.namespace }}/detection/) · `cacontology-detection.ttl`
-- [Analytic claims]({{ cac.namespace }}/claims/) · `cacontology-claims.ttl`
-- [Communication findings]({{ cac.namespace }}/communications/) · `cacontology-communications.ttl`
-- [Knowledge synthesis]({{ cac.namespace }}/synthesis/) · `cacontology-synthesis.ttl`
-- [AI-generated content]({{ cac.namespace }}/ai-csam/) · `cacontology-ai-csam.ttl`
-- [Platforms and service providers]({{ cac.namespace }}/platforms/) · `cacontology-platforms.ttl`
-- [Platform infrastructure]({{ cac.namespace }}/infrastructure/) · `cacontology-platform-infrastructure.ttl`
-
-### Victim services and task force management
-
-- [Victim impact and recovery]({{ cac.namespace }}/victim-impact/) · `cacontology-victim-impact.ttl`
-- [Changes to statements]({{ cac.namespace }}/recantation/) · `cacontology-recantation.ttl`
-- [Task forces]({{ cac.namespace }}/taskforce/) · `cacontology-taskforce.ttl`
-- [Specialized units]({{ cac.namespace }}/specialized-units/) · `cacontology-specialized-units.ttl`
-- [Analyst wellbeing]({{ cac.namespace }}/analyst-wellbeing/) · `cacontology-analyst-wellbeing.ttl`
-- [Legal outcomes and sentencing]({{ cac.namespace }}/legal-outcomes/) · `cacontology-legal-outcomes.ttl`
-- [Sex offender registries]({{ cac.namespace }}/sex-offender-registry/) · `cacontology-sex-offender-registry.ttl`
+- [CASE]({{ cac.namespace }}/bridge/case/)
+- [UCO]({{ cac.namespace }}/bridge/uco/)
+- [gUFO]({{ cac.namespace }}/bridge/gufo/)
 
 ### Validation components
+
+CAC Ontology v{{ cac.version }} ships **53 ontology and alignment files** and **50 SHACL shape files**. The [file catalog]({{ source }}/docs/CAC-Ontology-List) maps modules to the files that check them. Some modules share checks or have several sets of shapes.
+
+<details>
+  <summary>For technical staff · Find a topic’s source file on GitHub</summary>
+  <ul>
+    <li>Semantic spine · <a href="{{ source }}/ontology/cacontology-core-spine.ttl"><code>cacontology-core-spine.ttl</code></a></li>
+    <li>Investigations and actions · <a href="{{ source }}/ontology/cacontology-core.ttl"><code>cacontology-core.ttl</code></a></li>
+    <li>Phases and time · <a href="{{ source }}/ontology/cacontology-temporal.ttl"><code>cacontology-temporal.ttl</code></a></li>
+    <li>Hotline intake and referral · <a href="{{ source }}/ontology/cacontology-hotlines.ttl"><code>cacontology-hotlines.ttl</code></a></li>
+    <li>NCMEC reports and CyberTips · <a href="{{ source }}/ontology/cacontology-us-ncmec.ttl"><code>cacontology-us-ncmec.ttl</code></a></li>
+    <li>Case management · <a href="{{ source }}/ontology/cacontology-case-management.ttl"><code>cacontology-case-management.ttl</code></a></li>
+    <li>Integration patterns · <a href="{{ source }}/ontology/cacontology-integration-patterns.ttl"><code>cacontology-integration-patterns.ttl</code></a></li>
+    <li>Cross-border operations · <a href="{{ source }}/ontology/cacontology-international.ttl"><code>cacontology-international.ttl</code></a></li>
+    <li>Partnerships · <a href="{{ source }}/ontology/cacontology-partnerships.ttl"><code>cacontology-partnerships.ttl</code></a></li>
+    <li>Professional training · <a href="{{ source }}/ontology/cacontology-training.ttl"><code>cacontology-training.ttl</code></a></li>
+    <li>Prevention programs · <a href="{{ source }}/ontology/cacontology-prevention.ttl"><code>cacontology-prevention.ttl</code></a></li>
+    <li>Legal harmonization · <a href="{{ source }}/ontology/cacontology-legal-harmonization.ttl"><code>cacontology-legal-harmonization.ttl</code></a></li>
+    <li>US federal law · <a href="{{ source }}/ontology/cacontology-usa-federal-law.ttl"><code>cacontology-usa-federal-law.ttl</code></a></li>
+    <li>US legislation · <a href="{{ source }}/ontology/cacontology-usa-legislative.ttl"><code>cacontology-usa-legislative.ttl</code></a></li>
+    <li>Production of child sexual abuse material · <a href="{{ source }}/ontology/cacontology-production.ttl"><code>cacontology-production.ttl</code></a></li>
+    <li>Custody and positions of trust · <a href="{{ source }}/ontology/cacontology-custodial.ttl"><code>cacontology-custodial.ttl</code></a></li>
+    <li>Online grooming · <a href="{{ source }}/ontology/cacontology-grooming.ttl"><code>cacontology-grooming.ttl</code></a></li>
+    <li>Sexual extortion · <a href="{{ source }}/ontology/cacontology-sextortion.ttl"><code>cacontology-sextortion.ttl</code></a></li>
+    <li>Athletic settings · <a href="{{ source }}/ontology/cacontology-athletic-exploitation.ttl"><code>cacontology-athletic-exploitation.ttl</code></a></li>
+    <li>Educational settings · <a href="{{ source }}/ontology/cacontology-educational-exploitation.ttl"><code>cacontology-educational-exploitation.ttl</code></a></li>
+    <li>Institutional settings · <a href="{{ source }}/ontology/cacontology-institutional-exploitation.ttl"><code>cacontology-institutional-exploitation.ttl</code></a></li>
+    <li>Sadistic online exploitation · <a href="{{ source }}/ontology/cacontology-sadistic-online-exploitation.ttl"><code>cacontology-sadistic-online-exploitation.ttl</code></a></li>
+    <li>Sex trafficking · <a href="{{ source }}/ontology/cacontology-sex-trafficking.ttl"><code>cacontology-sex-trafficking.ttl</code></a></li>
+    <li>Recruitment networks · <a href="{{ source }}/ontology/cacontology-recruitment-networks.ttl"><code>cacontology-recruitment-networks.ttl</code></a></li>
+    <li>Street recruitment · <a href="{{ source }}/ontology/cacontology-street-recruitment.ttl"><code>cacontology-street-recruitment.ttl</code></a></li>
+    <li>Extremist enterprises · <a href="{{ source }}/ontology/cacontology-extremist-enterprises.ttl"><code>cacontology-extremist-enterprises.ttl</code></a></li>
+    <li>Law enforcement corruption · <a href="{{ source }}/ontology/cacontology-law-enforcement-corruption.ttl"><code>cacontology-law-enforcement-corruption.ttl</code></a></li>
+    <li>Missing-child response · <a href="{{ source }}/ontology/cacontology-missing-child.ttl"><code>cacontology-missing-child.ttl</code></a></li>
+    <li>Stranger abduction · <a href="{{ source }}/ontology/cacontology-stranger-abduction.ttl"><code>cacontology-stranger-abduction.ttl</code></a></li>
+    <li>Undercover operations · <a href="{{ source }}/ontology/cacontology-undercover.ttl"><code>cacontology-undercover.ttl</code></a></li>
+    <li>Physical evidence · <a href="{{ source }}/ontology/cacontology-physical-evidence.ttl"><code>cacontology-physical-evidence.ttl</code></a></li>
+    <li>Tactical operations · <a href="{{ source }}/ontology/cacontology-tactical.ttl"><code>cacontology-tactical.ttl</code></a></li>
+    <li>Multi-jurisdictional operations · <a href="{{ source }}/ontology/cacontology-multi-jurisdiction.ttl"><code>cacontology-multi-jurisdiction.ttl</code></a></li>
+    <li>Investigation coordination · <a href="{{ source }}/ontology/cacontology-investigation-coordination.ttl"><code>cacontology-investigation-coordination.ttl</code></a></li>
+    <li>Asset forfeiture · <a href="{{ source }}/ontology/cacontology-asset-forfeiture.ttl"><code>cacontology-asset-forfeiture.ttl</code></a></li>
+    <li>Digital forensics · <a href="{{ source }}/ontology/cacontology-forensics.ttl"><code>cacontology-forensics.ttl</code></a></li>
+    <li>Detection and classification · <a href="{{ source }}/ontology/cacontology-detection.ttl"><code>cacontology-detection.ttl</code></a></li>
+    <li>Analytic claims · <a href="{{ source }}/ontology/cacontology-claims.ttl"><code>cacontology-claims.ttl</code></a></li>
+    <li>Communication findings · <a href="{{ source }}/ontology/cacontology-communications.ttl"><code>cacontology-communications.ttl</code></a></li>
+    <li>Knowledge synthesis · <a href="{{ source }}/ontology/cacontology-synthesis.ttl"><code>cacontology-synthesis.ttl</code></a></li>
+    <li>AI-generated content · <a href="{{ source }}/ontology/cacontology-ai-csam.ttl"><code>cacontology-ai-csam.ttl</code></a></li>
+    <li>Platforms and service providers · <a href="{{ source }}/ontology/cacontology-platforms.ttl"><code>cacontology-platforms.ttl</code></a></li>
+    <li>Platform infrastructure · <a href="{{ source }}/ontology/cacontology-platform-infrastructure.ttl"><code>cacontology-platform-infrastructure.ttl</code></a></li>
+    <li>Victim impact and recovery · <a href="{{ source }}/ontology/cacontology-victim-impact.ttl"><code>cacontology-victim-impact.ttl</code></a></li>
+    <li>Changes to statements · <a href="{{ source }}/ontology/cacontology-recantation.ttl"><code>cacontology-recantation.ttl</code></a></li>
+    <li>Task forces · <a href="{{ source }}/ontology/cacontology-taskforce.ttl"><code>cacontology-taskforce.ttl</code></a></li>
+    <li>Specialized units · <a href="{{ source }}/ontology/cacontology-specialized-units.ttl"><code>cacontology-specialized-units.ttl</code></a></li>
+    <li>Analyst wellbeing · <a href="{{ source }}/ontology/cacontology-analyst-wellbeing.ttl"><code>cacontology-analyst-wellbeing.ttl</code></a></li>
+    <li>Legal outcomes and sentencing · <a href="{{ source }}/ontology/cacontology-legal-outcomes.ttl"><code>cacontology-legal-outcomes.ttl</code></a></li>
+    <li>Sex offender registries · <a href="{{ source }}/ontology/cacontology-sex-offender-registry.ttl"><code>cacontology-sex-offender-registry.ttl</code></a></li>
+    <li>CASE · <a href="{{ source }}/ontology/cacontology-bridge-case.ttl"><code>cacontology-bridge-case.ttl</code></a></li>
+    <li>UCO · <a href="{{ source }}/ontology/cacontology-bridge-uco.ttl"><code>cacontology-bridge-uco.ttl</code></a></li>
+    <li>gUFO · <a href="{{ source }}/ontology/cacontology-bridge-gufo.ttl"><code>cacontology-bridge-gufo.ttl</code></a></li>
+  </ul>
+</details>
 
 SHACL shapes check the structure and values of a graph. Some use SPARQL to test relationships across records. A separate check identifies undeclared vocabulary. Review the [validation process]({{ source }}/docs/validation.md) and [rule decisions]({{ source }}/docs/shacl-review.md) before adopting a constraint.
 
 ## Namespace and prefixes
 
-Use the [declared namespace]({{ source }}/docs/namespaces-and-prefixes.md) in each source file. Prefixes are shorthand. For example, the file `cacontology-physical-evidence.ttl` uses the namespace `https://cacontology.projectvic.org/physical#`.
+Use the [declared namespace]({{ source }}/docs/namespaces-and-prefixes.md) in each source file. Prefixes are shorthand. The [quick reference]({{ '/resources/reference' | relative_url }}#namespace-structure) uses `cac:` for the same vocabulary that this page calls `cacontology:`. Check the complete identifier when comparing files. For example, the file `cacontology-physical-evidence.ttl` uses the namespace `https://cacontology.projectvic.org/physical#`.
 
 | Prefix | Namespace | Purpose |
 | --- | --- | --- |

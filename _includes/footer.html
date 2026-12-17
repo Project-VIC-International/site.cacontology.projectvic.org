@@ -1,6 +1,9 @@
 <footer>
   <div class="wrap">
-    <nav aria-label="Quick links" id="quick-links-heading">
+    <a class="lockup" href="https://www.projectvic.org/">
+      <img src="{{ '/assets/brand/ProjVICLogos-03.svg' | relative_url }}" alt="Project VIC International" width="164" height="80">
+    </a>
+    <nav aria-label="Quick links">
       <p class="eyebrow">Project &amp; training</p>
       <a href="{{ '/getting-started' | relative_url }}">Getting started</a>
       <a href="{{ '/examples' | relative_url }}">Examples</a>
@@ -10,7 +13,7 @@
     </nav>
     <nav aria-label="Project links">
       <p class="eyebrow">Project VIC International</p>
-      <a href="{{ site.cac_ontology.namespace }}/">Ontology documentation ↗</a>
+      <a href="{{ site.cac_ontology.namespace }}/">Ontology documentation <span aria-hidden="true">↗</span><span class="sr-only"> (external site)</span></a>
       <a href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}">Ontology on GitHub</a>
       <a href="https://github.com/{{ site.github_username }}/site.cacontology.projectvic.org">Training site v{{ site.site_version }} on GitHub</a>
       <a href="https://www.projectvic.org/">Project VIC International</a>
@@ -21,7 +24,8 @@
       <a href="{{ '/accessibility' | relative_url }}">Accessibility</a>
       <a href="{{ '/privacy' | relative_url }}">Privacy</a>
       <a href="{{ site.privacy_policy }}">Privacy policy (PDF)</a>
-      <button type="button" class="js-open-privacy-settings" aria-haspopup="dialog">Privacy settings</button>
+      <button type="button" class="js-open-privacy-settings" aria-haspopup="dialog" hidden>Privacy settings</button>
+      <noscript>Optional services stay off without JavaScript.</noscript>
     </nav>
     <p class="copyright">&copy; {{ 'now' | date: "%Y" }} Project VIC International · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></p>
   </div>

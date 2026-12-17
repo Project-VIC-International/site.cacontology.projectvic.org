@@ -12,20 +12,17 @@ This site follows the [Project VIC privacy policy (PDF)]({{ site.privacy_policy 
 
 ## Optional third-party services (opt-in)
 
-This site can use optional third-party services. By default, they are **off** until you opt in.
+This site's optional services stay **off** until you opt in. With JavaScript disabled, these services stay off and the privacy controls are hidden.
 
-You can change your choices at any time via:
+With JavaScript enabled, use **Privacy settings** in the footer or the banner on your first visit to choose which services to allow.
 
-- the “Privacy settings” button in the footer, or
-- the consent banner (shown on first visit)
+- **Analytics** uses Google Analytics (GA4).
+- **Embedded media** loads the YouTube player in privacy-enhanced mode.
+- **Support** loads the Zendesk support widget.
 
-Optional services include:
+The site stores these choices in your browser. Removing media consent closes the embedded video. Withdrawing analytics or support consent reloads the page to stop previously loaded scripts. If browser storage is unavailable, choices apply only to the current page. Close the page to end previously loaded services. To clear cookies already set by other services, use your browser settings.
 
-- **Analytics**: Google Analytics (GA4)
-- **Embedded media**: YouTube video embed (privacy-enhanced mode)
-- **Support widget**: Zendesk widget
+## Direct links
 
-The site stores these choices in your browser. Removing media consent closes the embedded video. Withdrawing analytics or support consent reloads the page to stop previously loaded scripts. To clear cookies already set by other services, use your browser settings.
-
-You can use the guides and downloads with all optional services disabled. A direct link to YouTube or another external site takes you to that provider.
+You can read the guides and access downloads with all optional services disabled. **Watch on YouTube** always opens YouTube directly. Following links to YouTube, CaseLinker or other external services takes you to sites with their own privacy practices. Keep private case information out of online searches, public prompts and support requests.
 

@@ -23,21 +23,28 @@ Download the [fictional graph (.ttl)]({{ '/examples/examples_knowledge_graphs/mi
 
 ## Choose an example for your task
 
-The [release inventory]({{ release }}/docs/example-profiles.md) lists **29 conforming files and 44 partial records**. Use a conforming file to test an importer. Partial records have documented SHACL violations. Some sources leave required fields unknown. Keep those gaps visible when studying a record.
+To explore published information in your browser, [try CaseLinker]({{ '/caselinker' | relative_url }}) and compare a result with the passage behind it. The downloadable examples below are separate training materials.
+
+The [release inventory]({{ release }}/docs/example-profiles.md) lists **29 conforming files and 44 partial records**.
+
+- **Conforming** files pass the release's data checks (SHACL). Use one to test an importer. Passing these checks does not establish the truth of a claim.
+- **Partial** records have documented violations, such as missing required fields. Leave gaps visible when the source provides no answer.
 
 ### Featured example suites
 
-| Topic | Graph | SPARQL | Profile |
-| --- | --- | --- | --- |
-| Missing-child response | [Fictional case]({{ graphs }}/missing-child-response.ttl) | [Alert decisions]({{ queries }}/missing-child-alerts.rq) | Conforming |
-| Analytic claims | [Claims in Turtle]({{ graphs }}/analytic-claims.ttl) or [JSON-LD]({{ graphs }}/analytic-claims.jsonld) | [Claims query]({{ queries }}/analytic-claims.rq) | Conforming |
-| Safeguarding | [Roles and safeguards]({{ graphs }}/safeguarding-example.ttl) | [Safeguarding query]({{ queries }}/safeguarding.rq) | Conforming |
-| Conditioning phase | [Offense trajectory]({{ graphs }}/conditioning-phase-offense-trajectory-example.ttl) | [Conditioning queries]({{ queries }}/conditioning-phase-analytics.rq) | Conforming |
-| CaseLinker | [State machine]({{ graphs }}/caselinker-state-machine-extensions-example.ttl) | [CaseLinker queries]({{ queries }}/caselinker-state-machine-analytics.rq) | Conforming |
-| Missing children and platform data | [Platform access]({{ graphs }}/police1-modern-missing-child-investigations-2026-example.ttl) | [Platform queries]({{ queries }}/police1-modern-missing-child-investigations-2026-analytics.rq) | Partial |
-| Missing-child rescue | [Westchester operation]({{ graphs }}/westchester-missing-child-rescue-operation-2026-example.ttl) | [Rescue queries]({{ queries }}/westchester-missing-child-rescue-operation-2026-analytics.rq) | Partial |
-| Undercover operations | [Communication patterns]({{ graphs }}/miami-icac-felipe-lopez-example.ttl) | [Undercover queries]({{ queries }}/miami-icac-felipe-lopez-analytics.rq) | Partial |
-| Recidivism, registration and tip linkage | [Utah case]({{ graphs }}/utah-dominic-christensen-example.ttl) | [Registry queries]({{ queries }}/utah-dominic-christensen-analytics.rq) | Partial |
+The links open data and query files on GitHub. Examples based on public reports model what the publisher said. Some name individuals, including the Miami and Utah examples. They do not provide the underlying investigative files.
+
+| Topic | Source | Graph | SPARQL query | Checks |
+| --- | --- | --- | --- | --- |
+| Missing-child response | Fictional | [Training case]({{ graphs }}/missing-child-response.ttl) | [Timeline]({{ queries }}/missing-child-timeline.rq) and [alert decisions]({{ queries }}/missing-child-alerts.rq) | Conforming |
+| Analytic claims | Fictional | [Claims in Turtle]({{ graphs }}/analytic-claims.ttl) or [JSON-LD]({{ graphs }}/analytic-claims.jsonld) | [Claims]({{ queries }}/analytic-claims.rq) | Conforming |
+| Safeguarding | Fictional | [Roles and safeguards]({{ graphs }}/safeguarding-example.ttl) | [Safeguarding]({{ queries }}/safeguarding.rq) | Conforming |
+| Conditioning phase | Illustrative pattern | [Offense trajectory]({{ graphs }}/conditioning-phase-offense-trajectory-example.ttl) | [Conditioning]({{ queries }}/conditioning-phase-analytics.rq) | Conforming |
+| CaseLinker | Illustrative pattern | [State machine]({{ graphs }}/caselinker-state-machine-extensions-example.ttl) | [CaseLinker]({{ queries }}/caselinker-state-machine-analytics.rq) | Conforming |
+| Missing children and platform data | Public article | [Platform access]({{ graphs }}/police1-modern-missing-child-investigations-2026-example.ttl) | [Platforms]({{ queries }}/police1-modern-missing-child-investigations-2026-analytics.rq) | Partial |
+| Missing-child rescue | Public press release | [Westchester operation]({{ graphs }}/westchester-missing-child-rescue-operation-2026-example.ttl) | [Rescue]({{ queries }}/westchester-missing-child-rescue-operation-2026-analytics.rq) | Partial |
+| Undercover operations | Public press release | [Miami undercover case]({{ graphs }}/miami-icac-felipe-lopez-example.ttl) | [Undercover operations]({{ queries }}/miami-icac-felipe-lopez-analytics.rq) | Partial |
+| Recidivism, registration and tip linkage | Public press release | [Utah case]({{ graphs }}/utah-dominic-christensen-example.ttl) | [Registry]({{ queries }}/utah-dominic-christensen-analytics.rq) | Partial |
 
 The [changelog]({{ release }}/CHANGELOG.md) records when these examples first appeared. The Utah case dates to v2.2.0, undercover operations to v2.3.0, Westchester to v2.9.0, platform access to v2.10.0 and the conditioning and CaseLinker examples to v3.1.0. All links in the table open the v{{ site.cac_ontology.version }} files.
 
@@ -49,15 +56,16 @@ For application development, follow a [CASE/UCO SDK modeling recipe]({{ '/develo
 
 ## Example format
 
-This short Turtle excerpt shows an investigation linked to the action of receiving a CyberTip. Read the [full investigation lifecycle]({{ graphs }}/investigation-lifecycle.ttl) for the next steps and their timestamps.
+This shortened example adapts the [investigation lifecycle]({{ graphs }}/investigation-lifecycle.ttl) to show the action of receiving a CyberTip. Here `ex:` identifies fictional records and `cac:` identifies vocabulary terms. For validation, use the complete linked file. The example below omits the required facet that connects the action to details of the tip.
 
 ```turtle
 @prefix cac: <https://cacontology.projectvic.org#> .
+@prefix ex: <https://example.org/investigation/> .
 
-cac:investigation-2024-001 a cac:CACInvestigation ;
-    cac:hasStep cac:step-001 .
+ex:investigation-2024-001 a cac:CACInvestigation ;
+    cac:hasStep ex:step-001 .
 
-cac:step-001 a cac:ReceiveCybertipAction .
+ex:step-001 a cac:ReceiveCybertipAction .
 ```
 
 ## Validation

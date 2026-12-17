@@ -23,20 +23,22 @@ Open [Missing Child Investigations]({{ site.cac_ontology.sdk_url }}/blob/v{{ sit
 
 ## Reports and referrals
 
+For reporting routes outside the US, start with hotline intake and the [international coordination recipe](#evidence-and-coordination). Match the roles and handoffs to the records in your jurisdiction.
+
 - [Hotline Intake and Referral Lifecycle]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/cac-hotline-intake-lifecycle.md) — Who reviewed the report, and who received the referral? Trace the separate actions in the [hotline example](https://github.com/Project-VIC-International/CAC-Ontology/blob/v{{ site.cac_ontology.version }}/examples_knowledge_graphs/hotline-lifecycle.ttl).
-- [NCMEC CyberTip Reporting Workflow]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/cybertip-ncmec-workflow.md) — How does a provider's report connect to a CyberTip and the subsequent investigation?
+- [NCMEC CyberTip Reporting Workflow (US)]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/cybertip-ncmec-workflow.md) - How does a provider's report to the National Center for Missing & Exploited Children connect to a CyberTip and the subsequent investigation?
 - [Victim Rescue, Extraction, and Post-Rescue Services]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/cac-victim-rescue-extraction.md) — Which organization provided each service, and which actions were part of the initial response?
 
 ## Evidence and coordination
 
-- [CSAM Forensic Provenance and Victim Identification]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/cac-csam-forensic-provenance.md) — Which acquisition and verification steps produced the recorded hash? Use synthetic metadata for practice.
+- [CSAM Forensic Provenance and Victim Identification]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/cac-csam-forensic-provenance.md) - Which acquisition and verification steps produced the recorded hash? Treat a hash or database match as a lead for review. A match alone cannot establish a victim's identity or a legal finding. Use synthetic metadata for practice.
 - [Multi-Jurisdictional Task Force Operations]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/cac-multi-jurisdiction-task-force.md) — Which agency handled each step, and where did responsibility change hands?
 - [International Coordination and Cross-Border Operations]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/cac-international-coordination.md) — Which organizations coordinated across borders, and what exchanges does the source document?
 
 ## Court records and public sources
 
 - [Legal Charges, Sentencing, and Case Outcomes]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/cac-legal-sentencing-outcomes.md) — Does the source establish a charge, a plea, a verdict or a sentence? Record each separately.
-- [PACER Document Ingestion and CAC Modeling]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/cac-pacer-document-ingestion.md) — Which filing supports a particular claim? Keep the passage and document reference with the assertion.
+- [PACER Document Ingestion and CAC Modeling (US)]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/cac-pacer-document-ingestion.md) - Which US federal court filing supports a particular claim? Keep the passage and document reference with the assertion.
 - [Public-Record Capture Bundles]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/public-record-capture.md) — Can a reviewer identify the captured file, the document it represents and any annotations added later?
 
 Browse the [full recipe index]({{ site.cac_ontology.sdk_url }}/blob/v{{ site.cac_ontology.sdk_version }}/docs/recipes/INDEX.md) or [use the SDK with an AI agent]({{ '/developers/ai-modeling' | relative_url }}). Verify the selected terms against the [CAC reference]({{ site.cac_ontology.namespace }}/entities-az.html) and run the [release checks](https://github.com/Project-VIC-International/CAC-Ontology/blob/v{{ site.cac_ontology.version }}/docs/validation.md) before relying on a mapping.

@@ -28,7 +28,7 @@ exclude:
   - tests
   - README.md
   - CHANGELOG.md
-  - DEPLOYMENT.md
+  - SECURITY.md
   - LICENSE
   - .gitignore
 

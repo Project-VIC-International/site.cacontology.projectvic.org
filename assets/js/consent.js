@@ -27,6 +27,14 @@
     el.setAttribute("data-level", isError ? "error" : "info");
   }
 
+  function announceChoice(consent) {
+    if (consent._persistenceFailed) {
+      setStatus("Browser storage unavailable. Choices apply to this page only. Close it to end any previously loaded services.", true);
+    } else {
+      setStatus("Privacy settings saved.", false);
+    }
+  }
+
   function getConsent() {
     if (memoryConsent) return memoryConsent;
     try {
@@ -207,6 +215,7 @@
         var c = setConsent({ analytics: true, media: true, support: true });
         hideBanner();
         applyConsent(c);
+        announceChoice(c);
       });
     }
 
@@ -217,6 +226,7 @@
         hideBanner();
         // No third-party loads. Existing cookies (if any) must be handled by the vendor/browser.
         syncSettingsUi(c);
+        announceChoice(c);
       });
     }
 
@@ -236,6 +246,7 @@
         syncSettingsUi(getConsent());
         openSettings();
       });
+      openButtons[i].hidden = false;
     }
 
     // Settings close
@@ -265,16 +276,31 @@
           }
         }
         applyConsent(c);
-        if (c._persistenceFailed) {
-          setStatus("Browser storage unavailable. Choices apply to this page only. Close it to end any previously loaded services.", true);
-        }
+        announceChoice(c);
       });
     }
+  }
+
+  // The native disclosure also works without scripting.
+  function enhanceNavigation() {
+    var menu = document.querySelector(".compact details");
+    if (!menu) return;
+    function closeOutside(event) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    }
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || !menu.open) return;
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    });
   }
 
   // Init
   document.addEventListener("DOMContentLoaded", function () {
     wireEvents();
+    enhanceNavigation();
 
     var consent = getConsent();
     if (!consent) {

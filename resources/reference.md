@@ -21,7 +21,7 @@ The v{{ site.cac_ontology.version }} repository includes the [architecture]({{ r
 
 ### Namespace structure
 
-A prefix is shorthand. Compare the complete identifier (IRI) when two sources use different prefixes. These three namespaces serve different purposes.
+A prefix is shorthand. Compare the complete identifier (IRI) when two sources use different prefixes. For instance, `cac:` here and `cacontology:` in the [module guide]({{ '/ontology' | relative_url }}#namespace-and-prefixes) both refer to the core investigation vocabulary.
 
 | Prefix | Namespace | Example |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Keep term identifiers unversioned. Pin imports to a release using the version IR
 
 ### Example usage
 
-In the [fictional missing-child graph]({{ release }}/examples_knowledge_graphs/missing-child-response.ttl), the report records two different times. This excerpt keeps just those fields. Use the full file for validation.
+In the [fictional missing-child graph]({{ release }}/examples_knowledge_graphs/missing-child-response.ttl), the report records two different times. This excerpt omits required details, including the `mc:missingChild` link. Use the full file for validation.
 
 ```turtle
 @prefix ex: <https://example.org/missing-child/> .
