@@ -1,181 +1,142 @@
 ---
 layout: default
-title: Ontology
+title: Ontology modules and structure
+description: Find a CAC Ontology module, look up terms and learn how the semantic spine and SHACL shapes fit together.
 permalink: /ontology
 ---
 
-# Ontology Documentation
+{% assign cac = site.cac_ontology %}
+{% assign repo = 'https://github.com/Project-VIC-International/CAC-Ontology' %}
+{% assign source = repo | append: '/blob/v' | append: cac.version %}
 
-> **📚 Detailed Documentation Available**: For comprehensive technical documentation, visit the [hosted documentation site](https://cacontology.projectvic.org/){:target="_blank" rel="noopener noreferrer"}. You can also explore the [GitHub repository](https://github.com/Project-VIC-International/CAC-Ontology){:target="_blank" rel="noopener noreferrer"} for source code, examples, and additional resources.
+# Ontology modules and structure
 
-The CAC (Crimes Against Children) Ontology Family provides a comprehensive semantic framework for modeling child exploitation investigations. This section provides detailed documentation about the ontology structure, modules, and usage.
+Start with the question your data needs to answer. The [missing-child module]({{ cac.namespace }}/missing-child/) describes sightings, reports and searches. The [claims module]({{ cac.namespace }}/claims/) describes what an analyst concluded and the evidence behind it. The [communications module]({{ cac.namespace }}/communications/) separates quoted text from an interpretation.
+
+[Browse all topics]({{ cac.namespace }}/ontologies.html) or [find a term by name]({{ cac.namespace }}/entities-az.html). For a worked example, follow the [ontologist training path]({{ '/ontologists' | relative_url }}).
 
 ## Overview
 
-The CAC Ontology Family consists of **35+ specialized modules** organized into six domain areas plus a core semantic spine and bridge layer, enhanced with comprehensive gUFO (Unified Foundational Ontology) integration for improved semantic precision, temporal modeling, and validation capabilities. **v3.0.0** introduced the **Semantic Spine** (`cac-core:` namespace) — a stable, top-level class hierarchy that mediates all alignment to gUFO, UCO, and CASE. **v3.1.0** (current) expands that spine with ConditioningPhase and CaseLinker lifecycle modeling, pins imports to **CASE/UCO 1.5.0** and **gUFO 1.0.0**, and uses stable unversioned ontology document IRIs with versioning via `owl:versionIRI`.
-
-**Namespace**: `https://cacontology.projectvic.org`
-**Spine Namespace**: `https://cacontology.projectvic.org/core#` (prefix `cac-core:`)
+CAC Ontology v{{ cac.version }} ships **53 ontology and alignment files** and **50 SHACL shape files**. The [file catalog]({{ source }}/docs/CAC-Ontology-List) maps modules to the files that check them. Some modules share checks or have several sets of shapes.
 
 ## Where the canonical ontology lives
 
-CAC Ontology evolves quickly. The canonical source of truth is the main GitHub repository:
+Use the [tagged ontology and shapes]({{ repo }}/tree/v{{ cac.version }}/ontology) to reproduce the exercises. The [development branch]({{ repo }}/tree/main/ontology) can contain changes for a later release.
 
-- Ontology modules (canonical): https://github.com/Project-VIC-International/CAC-Ontology/tree/main/ontology
-- SHACL shapes (canonical): https://github.com/Project-VIC-International/CAC-Ontology/tree/main/ontology
+## Ontology modules
 
-## Built on the Linux Foundation Cyber Domain Ontology (CDO)
+### Semantic spine and bridges
 
-CAC Ontology extends UCO and CASE, which are part of the Linux Foundation Cyber Domain Ontology ecosystem:
+The [semantic spine]({{ cac.namespace }}/core/) in `cacontology-core-spine.ttl` provides a common hierarchy rooted at `cac-core:Entity`. It distinguishes enduring entities, events, situations, roles and phases. The [spine shapes]({{ source }}/ontology/cacontology-core-spine-shapes.ttl) check constraints on these concepts.
 
-- https://cyberdomainontology.org/
+Three bridge files connect the spine to external standards. The [architecture guide]({{ source }}/docs/architecture.md) explains how the layers work together.
 
-## Ontology Modules
+- [CASE]({{ cac.namespace }}/bridge/case/) · `cacontology-bridge-case.ttl`
+- [UCO]({{ cac.namespace }}/bridge/uco/) · `cacontology-bridge-uco.ttl`
+- [gUFO]({{ cac.namespace }}/bridge/gufo/) · `cacontology-bridge-gufo.ttl`
 
-### Semantic Spine & Bridges (5 modules)
+The following six groups organize the domain files by subject. Each link opens the term reference. The filename alongside it identifies the corresponding source in the release.
 
-- **`cacontology-core-spine.ttl`** - Top-level class hierarchy (`cac-core:Entity`, `EnduringEntity`, `Event`, `Situation`, `Role`, `Phase` and branches)
-- **`cacontology-core-spine-shapes.ttl`** - SHACL shapes validating spine class constraints
-- **`cacontology-bridge-gufo.ttl`** - Bridge to gUFO foundational ontology
-- **`cacontology-bridge-case.ttl`** - Bridge to CASE investigation ontology
-- **`cacontology-bridge-uco.ttl`** - Bridge to Unified Cyber Ontology
+### Core framework
 
-### Core Framework (3 modules)
+- [Investigations and actions]({{ cac.namespace }}/#root-terms) · `cacontology-core.ttl`
+- [Phases and time]({{ cac.namespace }}/temporal/) · `cacontology-temporal.ttl`
+- [Hotline intake and referral]({{ cac.namespace }}/hotlines/) · `cacontology-hotlines.ttl`
+- [NCMEC reports and CyberTips]({{ cac.namespace }}/us/ncmec/) · `cacontology-us-ncmec.ttl`
+- [Case management]({{ cac.namespace }}/case-management/) · `cacontology-case-management.ttl`
+- [Integration patterns]({{ cac.namespace }}/integration-patterns/) · `cacontology-integration-patterns.ttl`
 
-- **`cacontology-core.ttl`** - Base investigation framework and lifecycles
-- **`cacontology-hotlines-core.ttl`** - Hotline operations and report management
-- **`cacontology-us-ncmec.ttl`** - Enhanced NCMEC integration and tip analysis
+### International coordination and global frameworks
 
-### International Coordination & Global Frameworks (4 modules)
+- [Cross-border operations]({{ cac.namespace }}/international/) · `cacontology-international.ttl`
+- [Partnerships]({{ cac.namespace }}/partnerships/) · `cacontology-partnerships.ttl`
+- [Professional training]({{ cac.namespace }}/training/) · `cacontology-training.ttl`
+- [Prevention programs]({{ cac.namespace }}/prevention/) · `cacontology-prevention.ttl`
+- [Legal harmonization]({{ cac.namespace }}/legal-harmonization/) · `cacontology-legal-harmonization.ttl`
+- [US federal law]({{ cac.namespace }}/usa-federal-law/) · `cacontology-usa-federal-law.ttl`
+- [US legislation]({{ cac.namespace }}/usa-legislative/) · `cacontology-usa-legislative.ttl`
 
-- **`cacontology-international.ttl`** - Global coordination & cross-border operations
-- **`cacontology-training.ttl`** - Professional development & capacity building
-- **`cacontology-prevention.ttl`** - Prevention programs & education
-- **`cacontology-legal-harmonization.ttl`** - International legal framework
+### Criminal activities and contexts
 
-### High-Priority Criminal Activities (5+ modules)
+- [Production of child sexual abuse material]({{ cac.namespace }}/production/) · `cacontology-production.ttl`
+- [Custody and positions of trust]({{ cac.namespace }}/custodial/) · `cacontology-custodial.ttl`
+- [Online grooming]({{ cac.namespace }}/grooming/) · `cacontology-grooming.ttl`
+- [Sexual extortion]({{ cac.namespace }}/sextortion/) · `cacontology-sextortion.ttl`
+- [Athletic settings]({{ cac.namespace }}/athletic/) · `cacontology-athletic-exploitation.ttl`
+- [Educational settings]({{ cac.namespace }}/educational/) · `cacontology-educational-exploitation.ttl`
+- [Institutional settings]({{ cac.namespace }}/institutional-exploitation/) · `cacontology-institutional-exploitation.ttl`
+- [Sadistic online exploitation]({{ cac.namespace }}/soe/) · `cacontology-sadistic-online-exploitation.ttl`
+- [Sex trafficking]({{ cac.namespace }}/trafficking/) · `cacontology-sex-trafficking.ttl`
+- [Recruitment networks]({{ cac.namespace }}/recruitment-networks/) · `cacontology-recruitment-networks.ttl`
+- [Street recruitment]({{ cac.namespace }}/street/) · `cacontology-street-recruitment.ttl`
+- [Extremist enterprises]({{ cac.namespace }}/extremist-enterprises/) · `cacontology-extremist-enterprises.ttl`
+- [Law enforcement corruption]({{ cac.namespace }}/law-enforcement-corruption/) · `cacontology-law-enforcement-corruption.ttl`
 
-- **`cacontology-production.ttl`** - CSAM production operations
-- **`cacontology-custodial.ttl`** - Custodial relationships & positions of trust
-- **`cacontology-grooming.ttl`** - Online grooming & enticement
-- **`cacontology-sextortion.ttl`** - Sexual extortion incidents
-- **`cacontology-athletic-exploitation.ttl`** - Athletic coaching exploitation
+### Specialized investigations
 
-### Specialized Investigation (5+ modules)
+- [Missing-child response]({{ cac.namespace }}/missing-child/) · `cacontology-missing-child.ttl`
+- [Stranger abduction]({{ cac.namespace }}/abduction/) · `cacontology-stranger-abduction.ttl`
+- [Undercover operations]({{ cac.namespace }}/undercover/) · `cacontology-undercover.ttl`
+- [Physical evidence]({{ cac.namespace }}/physical/) · `cacontology-physical-evidence.ttl`
+- [Tactical operations]({{ cac.namespace }}/tactical/) · `cacontology-tactical.ttl`
+- [Multi-jurisdictional operations]({{ cac.namespace }}/multi-jurisdiction/) · `cacontology-multi-jurisdiction.ttl`
+- [Investigation coordination]({{ cac.namespace }}/investigation-coordination/) · `cacontology-investigation-coordination.ttl`
+- [Asset forfeiture]({{ cac.namespace }}/asset-forfeiture/) · `cacontology-asset-forfeiture.ttl`
 
-- **`cacontology-undercover.ttl`** - Undercover operations
-- **`cacontology-physical-evidence.ttl`** - Physical evidence & procurement
-- **`cacontology-tactical.ttl`** - Tactical law enforcement operations
-- **`cacontology-multi-jurisdiction.ttl`** - Multi-jurisdictional operations
-- **`cacontology-stranger-abduction.ttl`** - Stranger abduction patterns
+### Technical support and analysis
 
-### Technical Support (4+ modules)
+- [Digital forensics]({{ cac.namespace }}/forensics/) · `cacontology-forensics.ttl`
+- [Detection and classification]({{ cac.namespace }}/detection/) · `cacontology-detection.ttl`
+- [Analytic claims]({{ cac.namespace }}/claims/) · `cacontology-claims.ttl`
+- [Communication findings]({{ cac.namespace }}/communications/) · `cacontology-communications.ttl`
+- [Knowledge synthesis]({{ cac.namespace }}/synthesis/) · `cacontology-synthesis.ttl`
+- [AI-generated content]({{ cac.namespace }}/ai-csam/) · `cacontology-ai-csam.ttl`
+- [Platforms and service providers]({{ cac.namespace }}/platforms/) · `cacontology-platforms.ttl`
+- [Platform infrastructure]({{ cac.namespace }}/infrastructure/) · `cacontology-platform-infrastructure.ttl`
 
-- **`cacontology-forensics.ttl`** - Digital forensics
-- **`cacontology-detection.ttl`** - Content detection & classification
-- **`cacontology-platforms.ttl`** - Technology platforms & service providers
-- **`cacontology-street-recruitment.ttl`** - Street-based recruitment patterns
+### Victim services and task force management
 
-### Victim Services & Task Force Management (5+ modules)
+- [Victim impact and recovery]({{ cac.namespace }}/victim-impact/) · `cacontology-victim-impact.ttl`
+- [Changes to statements]({{ cac.namespace }}/recantation/) · `cacontology-recantation.ttl`
+- [Task forces]({{ cac.namespace }}/taskforce/) · `cacontology-taskforce.ttl`
+- [Specialized units]({{ cac.namespace }}/specialized-units/) · `cacontology-specialized-units.ttl`
+- [Analyst wellbeing]({{ cac.namespace }}/analyst-wellbeing/) · `cacontology-analyst-wellbeing.ttl`
+- [Legal outcomes and sentencing]({{ cac.namespace }}/legal-outcomes/) · `cacontology-legal-outcomes.ttl`
+- [Sex offender registries]({{ cac.namespace }}/sex-offender-registry/) · `cacontology-sex-offender-registry.ttl`
 
-- **`cacontology-victim-impact.ttl`** - Victim impact assessment & recovery
-- **`cacontology-taskforce.ttl`** - CAC task force organization
-- **`cacontology-legal-outcomes.ttl`** - Legal outcomes & sentencing
-- **`cacontology-specialized-units.ttl`** - Specialized units & advanced capabilities
-- **`cacontology-sex-offender-registry.ttl`** - Sex offender registry management
+### Validation components
 
-### Validation Components (30 modules)
+SHACL shapes check the structure and values of a graph. Some use SPARQL to test relationships across records. A separate check identifies undeclared vocabulary. Review the [validation process]({{ source }}/docs/validation.md) and [rule decisions]({{ source }}/docs/shacl-review.md) before adopting a constraint.
 
-- Comprehensive SHACL validation shapes for all major modules, including spine shapes
-- Cross-reference validation and business rule enforcement
-- SPARQL-based constraints for advanced validation
+## Namespace and prefixes
 
-## What's new in v3.1.0
+Use the [declared namespace]({{ source }}/docs/namespaces-and-prefixes.md) in each source file. Prefixes are shorthand. For example, the file `cacontology-physical-evidence.ttl` uses the namespace `https://cacontology.projectvic.org/physical#`.
 
-v3.1.0 expands investigation modeling on the Semantic Spine:
+| Prefix | Namespace | Purpose |
+| --- | --- | --- |
+| `cacontology:` | `https://cacontology.projectvic.org#` | Core investigation vocabulary |
+| `cac-core:` | `https://cacontology.projectvic.org/core#` | Semantic spine |
+| `mc:` | `https://cacontology.projectvic.org/missing-child#` | Missing-child response |
 
-- **ConditioningPhase** and CaseLinker exploitation-lifecycle state-machine extensions
-- Legal-outcomes expansion (charging instruments, conviction records, supervised release, payment schedules)
-- Structured NCMEC aggregate-report statistics, CyberTip identifier extraction, and jurisdiction routing
-- Attribution / account-IP correlation evidence, fabricated personas, image-leak threats, and victim vulnerability contexts
-- Pinned **CASE/UCO 1.5.0** and **gUFO 1.0.0** imports
-- Unversioned ontology document IRIs with `owl:versionIRI` versioning
-- **2,209 classes**, **2,527 properties**, **61** example knowledge graphs, **32** SPARQL suites
-- AI-assisted modeling directed through the [CASE/UCO SDK MCP Server](https://github.com/vulnmaster/CASE-UCO-SDK)
+### Example usage
 
-### Earlier: v3.0.0 Semantic Spine
+To model the receipt of a CyberTip, keep the investigation, the phase of work and the action separate.
 
-v3.0.0 was the major architectural release that introduced:
+| What the record describes | Domain class | Spine class |
+| --- | --- | --- |
+| The investigation itself | [CACInvestigation]({{ cac.namespace }}/class-cacontologycacinvestigation.html) | `cac-core:EnduringEntity` |
+| The initial period of triage | [InitialPhase]({{ cac.namespace }}/class-cacontologyinitialphase.html) | `cac-core:Phase` |
+| Receipt of the tip | [ReceiveCybertipAction]({{ cac.namespace }}/class-cacontologyreceivecybertipaction.html) | `cac-core:InvestigativeAction` |
 
-- **Semantic Spine** (`cac-core:` namespace): A stable, top-level class hierarchy with 7 foundational abstract classes that all domain modules anchor to
-- **Bridge modules**: Dedicated `bridge-gufo`, `bridge-case`, and `bridge-uco` modules for external ontology alignment via `skos:exactMatch`
-- **Module renaming for clarity**: `ai-generated-content` → `ai-csam`, `soe` → `sadistic-online-exploitation`, `sentencing` → `legal-outcomes`
-- **Temporal lifecycle module** with investigation phase modeling
-
-### Recent prior releases (2.10 - 2.12)
-
-- **v2.12.0**: Victim Recantation module — statement lifecycle, risk factors, coercive pressure, and post-recantation response
-- **v2.11.0**: Knowledge Synthesis module — report/artifact modeling with audit-safe evidence alignment
-- **v2.10.0**: Emergency Disclosure Requests for missing-child investigations
-
-## Namespace and Prefixes
-
-All ontology modules use the standardized namespace structure:
-
-- **Base Namespace**: `https://cacontology.projectvic.org`
-- **Spine Namespace**: `https://cacontology.projectvic.org/core#` (prefix `cac-core:`)
-- **Module Namespaces**: `https://cacontology.projectvic.org/{module-name}#`
-- **Prefix Pattern**: `cacontology-{module-name}:`
-
-### Example Usage
-
-```turtle
-@prefix cac-core: <https://cacontology.projectvic.org/core#> .
-@prefix cacontology: <https://cacontology.projectvic.org#> .
-@prefix cacontology-core: <https://cacontology.projectvic.org/core#> .
-@prefix cacontology-taskforce: <https://cacontology.projectvic.org/taskforce#> .
-
-# Example: Create a CAC investigation with spine-anchored classes
-:investigation-001 a cacontology:CACInvestigation ;
-    cacontology:hasReport :report-001 ;
-    cacontology:status "active" .
-
-# Phases, Roles, Events inherit spine types through the class hierarchy
-:phase-001 a cacontology:InitialPhase ;      # inherits cac-core:Phase
-    rdfs:label "Cybertip Triage" .
-
-:action-001 a cacontology:ReceiveCybertipAction ;  # inherits cac-core:InvestigativeAction
-    rdfs:label "Process incoming NCMEC CyberTip" .
-```
+Link the investigation to its phase with [hasPhase]({{ cac.namespace }}/prop-cacontologyhasphase.html). Link the action to that phase with [occursDuringPhase]({{ cac.namespace }}/prop-cacontologyoccursduringphase.html). Check the [core shapes]({{ source }}/ontology/cacontology-core-shapes.ttl) for additional required facts.
 
 ## Integration with CASE, UCO, and gUFO
 
-CAC Ontology extends and integrates with:
+CAC extends the Cyber-investigation Analysis Standard Expression (CASE) ontology and Unified Cyber Ontology (UCO) in the [Linux Foundation Cyber Domain Ontology ecosystem](https://cyberdomainontology.org/). It uses gUFO, a lightweight implementation of the Unified Foundational Ontology. This release pins CASE and UCO imports to **{{ cac.case_uco_version }}** and gUFO to **{{ cac.gufo_version }}**.
 
-- **CASE Ontology**: Cyber-investigation Analysis Standard Expression
-- **UCO**: Unified Cyber Ontology
-- **gUFO**: Unified Foundational Ontology
+## Documentation resources
 
-Alignment to these external ontologies is mediated through the **Semantic Spine** and **Bridge modules**, giving domain modules a single, predictable anchoring layer rather than direct cross-ontology subclassing. From v3.1.0 onward, CASE/UCO imports are pinned to **1.5.0** and gUFO imports to **1.0.0**.
-
-## Documentation Resources
-
-- **[Versioning](/ontology/versioning)** - Version information and release history
-- **[Full Documentation](https://cacontology.projectvic.org/){:target="_blank" rel="noopener noreferrer"}** - Complete technical documentation
-- **[Entities A-Z](https://cacontology.projectvic.org/entities-az.html)** - Complete entity reference
-
-## Repository Documentation
-
-Additional documentation is available in the [GitHub repository](https://github.com/Project-VIC-International/CAC-Ontology){:target="_blank" rel="noopener noreferrer"}:
-
-- **Architecture**: `docs/architecture.md` - Complete system architecture and module relationships
-- **Design**: `docs/design.md` - Design principles and technical specifications
-- **User Guide**: `docs/user_doc.md` - User documentation and examples
-- **Product Requirements**: `docs/PRD.md` - Product requirements and specifications
-- **Glossary**: `docs/glossary.md` - Terminology and acronyms
-
-## Quick Links
-
-- [Getting Started](/getting-started) - Introduction and quick start guide
-- [Examples](/examples) - Real-world examples and use cases
-- [Resources](/resources) - Downloads and reference materials
+- [Versioning and migration]({{ '/ontology/versioning' | relative_url }}) explains stable identifiers, pinned imports and query changes.
+- [Release history]({{ '/releases' | relative_url }}) covers the v3.0.0 semantic spine, v3.1.0 conditioning phase and v3.2.0 changes.
+- [Documentation guide]({{ '/ontology/documentation' | relative_url }}) links to architecture, design, user guidance, requirements and terminology.
+- [Getting started]({{ '/getting-started' | relative_url }}), [examples]({{ '/examples' | relative_url }}) and [resources]({{ '/resources' | relative_url }}) provide exercises and downloads.

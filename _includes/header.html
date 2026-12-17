@@ -1,41 +1,22 @@
-<header class="site-header" role="banner">
-  <div class="wrapper">
-    <a class="site-title" rel="author" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} - Home">
-      {% if site.logo %}
-        <img src="{{ site.logo | relative_url }}" alt="{{ site.title }}" class="site-logo">
-      {% else %}
-        CAC Ontology
-      {% endif %}
-    </a>
-
-    <nav class="site-nav" id="site-navigation" role="navigation" aria-label="Main navigation">
-      <input type="checkbox" id="nav-trigger" class="nav-trigger"
-             aria-label="Toggle navigation menu"
-             aria-expanded="false"
-             aria-controls="site-nav-menu" />
-      <label for="nav-trigger" aria-label="Toggle navigation menu" aria-hidden="true">
-        <span class="hamburger-lines">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </span>
-        <span class="sr-only">Menu</span>
-      </label>
-
-      <div class="trigger" id="site-nav-menu">
-        {%- for item in site.navigation -%}
-          <a class="page-link" href="{{ item.url | relative_url }}">{{ item.title }}</a>
-        {%- endfor -%}
-      </div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">Project VIC / CAC Ontology <span class="version">v{{ site.site_version }}</span></a>
+    <nav aria-label="Primary" class="primary">
+      <a href="{{ '/#training' | relative_url }}">Training</a>
+      {% include navigation.html %}
+      <a href="{{ site.cac_ontology.namespace }}/">Reference ↗</a>
+      <a class="donate" href="{{ site.donation_url }}">Donate</a>
     </nav>
-
-    <a href="https://secure.givelively.org/donate/project-vic-international-inc/crimes-against-children-cac-ontology"
-       class="btn-donate"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Donate to CAC Ontology initiative">
-      Donate $
-    </a>
+    <nav aria-label="Primary" class="compact">
+      <a href="{{ '/#training' | relative_url }}">Training</a>
+      <a href="{{ site.cac_ontology.namespace }}/">Reference ↗</a>
+      <details>
+        <summary>More</summary>
+        <div>
+          {% include navigation.html %}
+          <a href="{{ site.donation_url }}">Donate</a>
+        </div>
+      </details>
+    </nav>
   </div>
 </header>
-

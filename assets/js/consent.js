@@ -28,32 +28,22 @@
   }
 
   function getConsent() {
-    // Prefer persistent storage when available.
+    if (memoryConsent) return memoryConsent;
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       var parsed = raw ? safeJsonParse(raw) : null;
-      if (!parsed) return null;
-      return {
-        analytics: !!parsed.analytics,
-        media: !!parsed.media,
-        support: !!parsed.support,
-        updatedAt: parsed.updatedAt || null,
-      };
+      if (!parsed || !["analytics", "media", "support"].every(function (key) {
+        return typeof parsed[key] === "boolean";
+      })) return null;
+      return parsed;
     } catch (e) {
-      // localStorage may be blocked (e.g., private browsing / strict settings).
-      if (!memoryConsent) return null;
-      return {
-        analytics: !!memoryConsent.analytics,
-        media: !!memoryConsent.media,
-        support: !!memoryConsent.support,
-        updatedAt: memoryConsent.updatedAt || null,
-      };
+      return null;
     }
   }
 
   function setConsent(consent) {
     var payload = {
-      analytics: !!consent.analytics,
+      analytics: consent.analytics === true,
       media: !!consent.media,
       support: !!consent.support,
       updatedAt: new Date().toISOString(),
@@ -61,16 +51,13 @@
     // Best effort persist; fall back to memory if blocked.
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      memoryConsent = null;
     } catch (e) {
       memoryConsent = payload;
       // Let caller decide how to message the user.
       payload._persistenceFailed = true;
     }
     return payload;
-  }
-
-  function hasConsent() {
-    return !!getConsent();
   }
 
   function ensureDataLayer() {
@@ -135,13 +122,20 @@
     (document.body || document.head).appendChild(s);
   }
 
-  function renderYouTubeEmbeds() {
+  var placeholders = new WeakMap();
+
+  function renderYouTubeEmbeds(enabled) {
     var embeds = document.querySelectorAll(".video-embed[data-youtube-id]");
     for (var i = 0; i < embeds.length; i++) {
       var el = embeds[i];
-      if (el.getAttribute("data-rendered") === "true") continue;
+      if (!enabled && placeholders.has(el)) {
+        el.replaceChildren(...placeholders.get(el));
+        placeholders.delete(el);
+        el.removeAttribute("data-rendered");
+      }
+      if (!enabled || placeholders.has(el)) continue;
       var videoId = el.getAttribute("data-youtube-id");
-      if (!videoId) continue;
+      if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) continue;
 
       // Replace placeholder with privacy-enhanced iframe.
       var iframe = document.createElement("iframe");
@@ -158,16 +152,16 @@
       iframe.allowFullscreen = true;
 
       // Clear placeholder and insert iframe.
-      while (el.firstChild) el.removeChild(el.firstChild);
-      el.appendChild(iframe);
+      placeholders.set(el, Array.from(el.childNodes));
+      el.replaceChildren(iframe);
       el.setAttribute("data-rendered", "true");
     }
   }
 
   function applyConsent(consent) {
-    if (consent.analytics) enableAnalytics();
-    if (consent.support) enableZendesk();
-    if (consent.media) renderYouTubeEmbeds();
+    if (consent.analytics && !document.getElementById("ga4-gtag")) enableAnalytics();
+    if (consent.support && !document.getElementById("ze-snippet")) enableZendesk();
+    renderYouTubeEmbeds(consent.media);
   }
 
   function showBanner() {
@@ -185,16 +179,14 @@
   function openSettings() {
     var modal = document.getElementById("consent-settings");
     if (!modal) return;
-    modal.hidden = false;
     setStatus("", false);
-    var first = modal.querySelector("button, input, a");
-    if (first) first.focus();
+    modal.showModal();
   }
 
   function closeSettings() {
     var modal = document.getElementById("consent-settings");
     if (!modal) return;
-    modal.hidden = true;
+    modal.close();
   }
 
   function syncSettingsUi(consent) {
@@ -257,34 +249,27 @@
         var a = document.getElementById("consent-analytics");
         var m = document.getElementById("consent-media");
         var s = document.getElementById("consent-support");
+        var previous = getConsent() || {};
         var c = setConsent({
-          analytics: a ? a.checked : false,
-          media: m ? m.checked : false,
-          support: s ? s.checked : false,
+          analytics: a.checked,
+          media: m.checked,
+          support: s.checked,
         });
-        // Always apply choices immediately for this page.
-        applyConsent(c);
-
-        if (c && c._persistenceFailed) {
-          setStatus(
-            "Could not save privacy settings in this browser. Your choices will apply for this visit, but may reset when you close the browser.",
-            true
-          );
-          // Don't return early; let the modal close so the user isn't stuck.
-        } else {
-          setStatus("Saved.", false);
-        }
-
-        // Always close so the user isn't stuck in the modal.
         closeSettings();
         hideBanner();
+        // A reload removes third-party scripts that already ran in this document.
+        if ((previous.analytics && !c.analytics) || (previous.support && !c.support)) {
+          if (!c._persistenceFailed) {
+            window.location.reload();
+            return;
+          }
+        }
+        applyConsent(c);
+        if (c._persistenceFailed) {
+          setStatus("Browser storage unavailable. Choices apply to this page only. Close it to end any previously loaded services.", true);
+        }
       });
     }
-
-    // Close modal on Escape
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeSettings();
-    });
   }
 
   // Init

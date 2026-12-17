@@ -1,89 +1,48 @@
-# CAC Ontology Website
+# CAC Ontology project and training site
 
-This is the Jekyll-based website for the CAC (Crimes Against Children) Ontology project, hosted at [site.cacontology.projectvic.org](https://site.cacontology.projectvic.org).
+[Project and training](https://site.cacontology.projectvic.org/) · [Ontology reference](https://cacontology.projectvic.org/) · [Ontology source v3.2.0](https://github.com/Project-VIC-International/CAC-Ontology/tree/v3.2.0)
 
-## Overview
+This Jekyll site is the training companion to the Crimes Against Children Ontology. The site release candidate **v3.2.0** teaches **CAC Ontology v3.2.0**, with CASE/UCO 1.5.0 and gUFO 1.0.0. The reference site publishes term definitions and machine-readable records.
 
-The CAC Ontology Family is a comprehensive semantic framework for modeling child exploitation investigations, operations, legal processes, reporting, offender tradecraft, and digital forensics activities. This website provides documentation, examples, and resources for using the ontology.
+## Explore the material
 
-**Current ontology release:** [v3.1.0](https://github.com/Project-VIC-International/CAC-Ontology/releases/tag/v3.1.0) (CASE/UCO 1.5.0)
+| Audience | First exercise |
+| --- | --- |
+| [Crimes Against Children Investigators](investigators.md) | Reconstruct a handoff from three fictional records. |
+| [Ontologists](ontologists.md) | Map the times, compare the locations and test a constraint. |
+| [Developers](developers/index.md) | Run a SPARQL query and check how a missing entry affects the results. |
 
-## Repository
+Start with the [overview](getting-started.md), [examples](examples/index.md), [ontology modules](ontology/index.md) or [community](community/index.md). The [CASE/UCO SDK guide](developers/recipes.md) links to reviewed public recipes, explains the bundled vocabulary version and distinguishes Project VIC’s internal support for warrant returns. Use fictional training data. Never include case materials in this repository, issues or pull requests.
 
-The main CAC Ontology repository is located at:
-- [github.com/Project-VIC-International/CAC-Ontology](https://github.com/Project-VIC-International/CAC-Ontology)
+## Build and test
 
-Related toolkit:
-- [CASE/UCO SDK](https://github.com/vulnmaster/CASE-UCO-SDK) — multi-language SDK + MCP server
+Use Ruby 4.0 with Bundler. The production dependency graph and checksums are in `Gemfile.lock`. From the repository root, run the following commands.
 
-## Website Structure
+```sh
+bundle install
+bundle exec jekyll serve
+```
 
-This Jekyll site mirrors the structure of [caseontology.org](https://caseontology.org) while focusing on CAC Ontology content:
+Visit [localhost:4000](http://localhost:4000/). Restart the server after changing `_config.yml`. The Markdown sources use Liquid and Kramdown, so check the built HTML as well as the source.
 
-- **Getting Started** - Introduction and quick start guide
-- **Releases** - Version information and release history
-- **Ontology** - Technical documentation and module information
-- **Examples** - Real-world examples and use cases
-- **Community** - Community information and participation
-- **Resources** - Downloads, publications, and reference materials
-- **Contact** - Contact information and support
+For a production check on Linux, use a supported Node LTS with Chrome and an isolated Python 3.13 or 3.14 environment. CI tests both Python versions. Python runs the example query only. No Python service or Node runtime is deployed.
 
-## Local Development
+```sh
+bundle exec bundle-audit check --update
+JEKYLL_ENV=production bundle exec jekyll build --strict_front_matter
+node tests/site.mjs
+node tests/browser.mjs
+python -m pip install --only-binary=:all: --require-hashes -r tests/requirements.txt
+python tests/timeline.py
+```
 
-### Prerequisites
+The browser test uses a temporary profile, blocks external requests and accepts `CHROME_BIN` for the Chrome executable. It checks local links and fragments, the three learning paths, responsive layouts and consent behavior. See [deployment and release checks](DEPLOYMENT.md) for manual review and publication.
 
-- Ruby (2.7 or higher)
-- Bundler gem
+## Maintain the site
 
-### Setup
+- Keep published URLs in front matter. Put shared navigation in `_config.yml` and `_data/explore.yml`. Update the layouts and `assets/css/main.css` alongside the [reference stylesheet](https://github.com/Project-VIC-International/cacontology.projectvic.org/blob/main/assets/site.css) when the shared design changes.
+- Keep the current overview until a replacement is approved in [issue 21](https://github.com/Project-VIC-International/site.cacontology.projectvic.org/issues/21). Change `video_id` in `_config.yml` to the new 11-character YouTube ID. Verify the actual video, captions, presentation page and opt-in player. Update the issue with the solution before closing it.
+- Review links to the tagged ontology and SDK independently. If an example changes, compare it to the tagged source and update its expected results. The older downloadable graphs and queries are historical snapshots.
+- Submit changes by pull request with evidence for new technical claims and results of the checks. See the [contribution guidelines](https://github.com/Project-VIC-International/CAC-Ontology/blob/main/CONTRIBUTING.md) and [site changelog](CHANGELOG.md).
 
-1. Install dependencies:
-   ```bash
-   bundle install
-   ```
-
-2. Build and serve locally:
-   ```bash
-   bundle exec jekyll serve
-   ```
-
-3. View the site at `http://localhost:4000`
-
-## Deployment
-
-This site is configured for GitHub Pages deployment:
-
-1. The site is built automatically when pushed to the repository
-2. Custom domain is configured via `CNAME` file
-3. GitHub Pages settings should point to the main branch (or docs folder if using that structure)
-
-## Configuration
-
-- `_config.yml` - Jekyll configuration
-- `CNAME` - Custom domain configuration
-- `Gemfile` - Ruby dependencies
-
-## Content
-
-Content is organized in Markdown files:
-- Main pages in the root directory
-- Section pages in subdirectories (ontology/, community/, resources/, etc.)
-- Layouts in `_layouts/`
-- Includes in `_includes/`
-- Styles in `_sass/` and `assets/css/`
-
-## License
-
-This website content is licensed under the Apache License 2.0, consistent with the main CAC Ontology project.
-
-## Contributing
-
-To contribute to the website:
-
-1. Fork the repository
-2. Make your changes
-3. Test locally with `bundle exec jekyll serve`
-4. Submit a pull request
-
-See the main repository's [CONTRIBUTING.md](https://github.com/Project-VIC-International/CAC-Ontology/blob/main/CONTRIBUTING.md) for guidelines.
-
+Site content is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).

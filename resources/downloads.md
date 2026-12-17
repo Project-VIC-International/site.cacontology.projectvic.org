@@ -1,141 +1,91 @@
 ---
 layout: default
 title: Downloads
+description: Get the CAC Ontology release, individual modules, graph files, validation tools and example queries.
 permalink: /resources/downloads
 ---
 
+{% assign tag = 'v' | append: site.cac_ontology.version %}
+{% assign project = 'https://github.com/Project-VIC-International/CAC-Ontology' %}
+{% assign release = project | append: '/blob/' | append: tag %}
+
 # Downloads
 
-Download CAC Ontology files, software, and related resources.
+## Ontology files
 
-## Ontology Files
+- **[Download the v{{ site.cac_ontology.version }} source archive (.zip)]({{ project }}/archive/refs/tags/{{ tag }}.zip)** for the ontology, validation rules, examples, queries and documentation.
+- **[Download the reference graph (.ttl)]({{ site.cac_ontology.namespace }}/cacontology.ttl)** for offline vocabulary lookup. Verify its version and digest against the [build manifest]({{ site.cac_ontology.namespace }}/build-manifest.json).
+- **[Get the training files]({{ '/examples' | relative_url }})** for a fictional missing-child exercise. You can follow the [investigator walkthrough]({{ '/investigators' | relative_url }}) without installing any tools.
 
-### GitHub Repository
+### GitHub repository
 
-All ontology files are available from the [CAC-Ontology GitHub repository](https://github.com/Project-VIC-International/CAC-Ontology){:target="_blank" rel="noopener noreferrer"}:
-
-```bash
-git clone https://github.com/Project-VIC-International/CAC-Ontology.git
-```
-
-### Ontology Modules
-
-Ontology files are located in the `ontology/` directory (97 files total, 2,209 classes, 2,527 properties in **v3.1.0**):
-
-#### Semantic Spine & Bridges
-- `cacontology-core-spine.ttl` - Top-level class hierarchy (includes ConditioningPhase in v3.1.0)
-- `cacontology-core-spine-shapes.ttl` - Spine SHACL shapes
-- `cacontology-bridge-gufo.ttl` - gUFO alignment bridge (gUFO 1.0.0)
-- `cacontology-bridge-case.ttl` - CASE alignment bridge (CASE 1.5.0)
-- `cacontology-bridge-uco.ttl` - UCO alignment bridge (UCO 1.5.0)
-
-#### Core Framework
-- `cacontology-core.ttl`
-- `cacontology-hotlines-core.ttl`
-- `cacontology-us-ncmec.ttl`
-
-#### Domain-Specific Modules
-- `cacontology-international.ttl`
-- `cacontology-production.ttl`
-- `cacontology-grooming.ttl`
-- `cacontology-forensics.ttl`
-- And 25+ additional modules
-
-#### Validation Modules
-- `cacontology-*-shapes.ttl` - SHACL validation shapes for spine and domain modules
-
-### Example Files
-
-61 example knowledge graphs are available in the `examples_knowledge_graphs/` directory, with 32 SPARQL analytics suites:
-
-- Real-world investigation examples
-- Use case demonstrations
-- Pattern examples (including v3.1.0 ConditioningPhase, CaseLinker, legal-outcomes, and NCMEC suites)
-
-## Software and Tools
-
-### CASE/UCO SDK (recommended for application developers)
-
-Multi-language SDK for building validated CASE/UCO/CAC graphs:
-
-- Repository: https://github.com/vulnmaster/CASE-UCO-SDK
-- Languages: Python, C#, Java, Rust
-- Includes an MCP server and modeling recipes for AI-assisted development
-
-### Python Tools
-
-The CAC Ontology repository includes Python tools for working with the ontology:
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Project-VIC-International/CAC-Ontology.git
-   cd CAC-Ontology
-   ```
-
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-### Docker Validation
-
-Validation infrastructure using Docker:
+To work with the release in Git, clone the matching tag from the [CAC Ontology repository]({{ project }}).
 
 ```bash
-docker compose -f testing/docker-compose.yaml up -d
+git clone --branch {{ tag }} https://github.com/Project-VIC-International/CAC-Ontology.git
+cd CAC-Ontology
 ```
 
-## Documentation
+### Ontology modules
 
-### Repository Documentation
+The [ontology directory]({{ project }}/tree/{{ tag }}/ontology) contains {{ site.cac_ontology.ontology_count }} Turtle files. The 53 vocabulary and integration files define the model. Another 50 files ending in `-shapes.ttl` contain SHACL validation rules. Browse the [class and property counts]({{ site.cac_ontology.namespace }}/statistics.html) or [search by name]({{ site.cac_ontology.namespace }}/entities-az.html).
 
-Documentation files in the repository:
+| Area | Selected files |
+| --- | --- |
+| Semantic spine | [Class hierarchy]({{ release }}/ontology/cacontology-core-spine.ttl) and [spine shapes]({{ release }}/ontology/cacontology-core-spine-shapes.ttl) |
+| Bridges | [gUFO]({{ release }}/ontology/cacontology-bridge-gufo.ttl), [CASE]({{ release }}/ontology/cacontology-bridge-case.ttl) and [UCO]({{ release }}/ontology/cacontology-bridge-uco.ttl) |
+| Investigation and reporting | [Core]({{ release }}/ontology/cacontology-core.ttl), [hotlines]({{ release }}/ontology/cacontology-hotlines.ttl) and [US NCMEC]({{ release }}/ontology/cacontology-us-ncmec.ttl) |
+| Domain modules | [International coordination]({{ release }}/ontology/cacontology-international.ttl), [production]({{ release }}/ontology/cacontology-production.ttl), [grooming]({{ release }}/ontology/cacontology-grooming.ttl) and [forensics]({{ release }}/ontology/cacontology-forensics.ttl) |
+| Response and analysis | [Missing-child response]({{ release }}/ontology/cacontology-missing-child.ttl), [analytic claims]({{ release }}/ontology/cacontology-claims.ttl) and [communications]({{ release }}/ontology/cacontology-communications.ttl) |
 
-- `docs/architecture.md` - System architecture
-- `docs/design.md` - Design principles
-- `docs/user_doc.md` - User guide
-- `docs/PRD.md` - Product requirements
-- `docs/glossary.md` - Terminology
+### Example files
 
-### Online Documentation
+The [graph directory]({{ project }}/tree/{{ tag }}/examples_knowledge_graphs) includes Turtle and JSON-LD examples. Check the [conformance inventory]({{ release }}/docs/example-profiles.md) before selecting a test file.
 
-- [Entities A-Z](https://cacontology.projectvic.org/entities-az.html) - Complete entity reference
-- [Ontology Documentation](https://cacontology.projectvic.org/){:target="_blank" rel="noopener noreferrer"} - Technical documentation
+## SPARQL queries
 
-## SPARQL Queries
+The [query directory]({{ project }}/tree/{{ tag }}/example_SPARQL_queries) includes {{ site.cac_ontology.sparql_suites }} files covering topics such as timelines, the conditioning phase, CaseLinker, legal outcomes and NCMEC reporting. [Run the timeline query]({{ '/developers' | relative_url }}#run-the-timeline-query) on the matching example graph.
 
-Example SPARQL queries are available in:
+## Software and tools
 
-- `example_SPARQL_queries/` directory
-- Analytics and query examples
-- Common investigation patterns
-
-## Releases
-
-For specific releases and versions:
-
-- [Releases Page]({{ '/releases' | relative_url }}) - Release information
-- [GitHub Releases](https://github.com/Project-VIC-International/CAC-Ontology/releases){:target="_blank" rel="noopener noreferrer"} - Release downloads
-
-## File Formats
-
-Ontology files are provided in:
-
-- **Turtle (TTL)** - Primary format for all modules
-- **RDF/XML** - Can be generated from Turtle files
-- **JSON-LD** - Context files available in `contexts/` directory
+Project VIC supports the [CASE/UCO SDK]({{ site.cac_ontology.sdk_url }}) for application development in Python, C#, Java and Rust. Read the [CAC modeling recipes]({{ '/developers/recipes' | relative_url }}) for version compatibility and the [libraries guide]({{ '/resources/libraries' | relative_url }}) for other RDF tools.
 
 ## Validation
 
-All ontology files can be validated using:
+### Python tools
 
-- SHACL validation modules included in the repository
-- Docker validation infrastructure
-- Standard RDF validators
+From the ontology repository root, activate a fresh virtual environment using Python **3.13 or 3.14**. Run the following sequence separately on both versions for release review. The audit needs network access. The first validation run also downloads pinned upstream vocabularies and verifies their digests.
 
-## Related Resources
+```bash
+python testing/audit_dependencies.py
+python -m pip install --only-binary=:all: --require-hashes -r testing/requirements.txt
+python -m pip check
+python testing/validate_release.py
+```
 
-- [Getting Started]({{ '/getting-started' | relative_url }}) - Installation and setup
-- [Examples]({{ '/examples' | relative_url }}) - Example files and use cases
-- [Resources Overview]({{ '/resources' | relative_url }}) - Additional resources
+If a check fails, investigate the failure before using the output. Read [what the checks cover]({{ release }}/docs/validation.md) and [how to check one graph]({{ '/examples' | relative_url }}#validation).
 
+### Docker validation
+
+For Linux containers, follow the [Docker setup guide]({{ release }}/testing/DOCKER_README.md) to review and set `CAC_PYTHON_SHA256` and create the cache directory. Then run these commands from the checkout. The validator exits with the result of the checks.
+
+```bash
+docker compose -f testing/docker-compose.yaml config --images
+docker compose -f testing/docker-compose.yaml run --rm pyshacl
+```
+
+## File formats
+
+The ontology modules use Turtle. The repository supplies [JSON-LD contexts]({{ project }}/tree/{{ tag }}/contexts) for selected domains. If an application requires RDF/XML, use an RDF library to convert the graph and compare the resulting triples with the source.
+
+## Documentation
+
+Read the [user guide]({{ release }}/docs/user_doc.md), explore the [online reference]({{ site.cac_ontology.namespace }}/) or open [reference materials]({{ '/resources/reference' | relative_url }}) for architecture, design, product requirements and terminology.
+
+## Releases
+
+[Release notes]({{ '/releases' | relative_url }}) · [Tagged release]({{ project }}/releases/tag/{{ tag }}) · [All GitHub releases]({{ project }}/releases)
+
+## Related resources
+
+[Getting started]({{ '/getting-started' | relative_url }}) · [Examples]({{ '/examples' | relative_url }}) · [All resources]({{ '/resources' | relative_url }})

@@ -1,101 +1,53 @@
-<footer class="site-footer" role="contentinfo">
-  <div class="wrapper">
-    <div class="footer-col-wrapper">
-      <div class="footer-col footer-col-2">
-        <h3>Quick Links</h3>
-        <ul class="footer-links">
-          <li><a href="{{ '/getting-started' | relative_url }}">Getting Started</a></li>
-          <li><a href="https://cacontology.projectvic.org/" target="_blank" rel="noopener noreferrer">Ontology Documentation</a></li>
-          <li><a href="{{ '/examples' | relative_url }}">Examples</a></li>
-          <li><a href="{{ '/community' | relative_url }}">Community</a></li>
-          <li><a href="{{ '/resources' | relative_url }}">Resources</a></li>
-          <li><a href="{{ '/accessibility' | relative_url }}">Accessibility</a></li>
-          <li><a href="{{ '/privacy' | relative_url }}">Privacy</a></li>
-          <li><a href="https://cdn.prod.website-files.com/603bd9850e8442d1efe81a47/68ddbbe394bc78131cc20399_Project_VIC_International_Privacy_Policy_01_Oct_2025.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy (PDF)</a></li>
-          <li><a href="#" class="js-open-privacy-settings">Privacy settings</a></li>
-        </ul>
-        <div class="footer-donate-wrapper">
-          <a href="https://secure.givelively.org/donate/project-vic-international-inc/crimes-against-children-cac-ontology" 
-             class="btn-donate" 
-             target="_blank" 
-             rel="noopener noreferrer"
-             aria-label="Donate to CAC Ontology initiative">
-            Donate $
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-col footer-col-3">
-        <h3>Connect</h3>
-        <ul class="footer-links">
-          <li>
-            <a href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}" target="_blank" rel="noopener noreferrer">
-              GitHub Repository
-            </a>
-          </li>
-          <li>
-            <a href="https://projectvic.org" target="_blank" rel="noopener">
-              Project VIC International
-            </a>
-          </li>
-          <li>
-            <a href="{{ '/contact' | relative_url }}">Contact Us</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p class="text">
-        &copy; {{ 'now' | date: "%Y" }} Project VIC International. 
-        Licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>.
-      </p>
-    </div>
+<footer>
+  <div class="wrap">
+    <nav aria-label="Quick links" id="quick-links-heading">
+      <p class="eyebrow">Project &amp; training</p>
+      <a href="{{ '/getting-started' | relative_url }}">Getting started</a>
+      <a href="{{ '/examples' | relative_url }}">Examples</a>
+      <a href="{{ '/resources' | relative_url }}">Resources</a>
+      <a href="{{ '/community' | relative_url }}">Community</a>
+      <a href="{{ '/contact' | relative_url }}">Contact us</a>
+    </nav>
+    <nav aria-label="Project links">
+      <p class="eyebrow">Project VIC International</p>
+      <a href="{{ site.cac_ontology.namespace }}/">Ontology documentation ↗</a>
+      <a href="https://github.com/{{ site.github_username }}/{{ site.github_repo }}">Ontology on GitHub</a>
+      <a href="https://github.com/{{ site.github_username }}/site.cacontology.projectvic.org">Training site v{{ site.site_version }} on GitHub</a>
+      <a href="https://www.projectvic.org/">Project VIC International</a>
+      <a href="{{ site.donation_url }}">Donate to CAC Ontology</a>
+    </nav>
+    <nav aria-label="Site policies">
+      <p class="eyebrow">Site information</p>
+      <a href="{{ '/accessibility' | relative_url }}">Accessibility</a>
+      <a href="{{ '/privacy' | relative_url }}">Privacy</a>
+      <a href="{{ site.privacy_policy }}">Privacy policy (PDF)</a>
+      <button type="button" class="js-open-privacy-settings" aria-haspopup="dialog">Privacy settings</button>
+    </nav>
+    <p class="copyright">&copy; {{ 'now' | date: "%Y" }} Project VIC International · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a></p>
   </div>
 </footer>
 
-<div id="consent-banner" class="consent-banner" role="dialog" aria-label="Privacy choices" aria-live="polite" hidden>
-  <div class="consent-banner__inner">
-    <p class="consent-banner__text">
-      This site uses optional third-party services (analytics, embedded media, and support widget). Choose what to enable.
-    </p>
-    <div class="consent-banner__actions">
-      <button type="button" class="btn-primary" id="consent-accept-all">Accept all</button>
-      <button type="button" class="btn-secondary" id="consent-reject">Reject optional</button>
-      <button type="button" class="btn-secondary" id="consent-customize">Customize</button>
+<div id="consent-banner" role="region" aria-label="Privacy choices" hidden>
+  <div class="wrap">
+    <p>Analytics, YouTube and support chat are optional and off by default.</p>
+    <div class="actions">
+      <button type="button" id="consent-accept-all">Accept all</button>
+      <button type="button" id="consent-reject">Reject optional</button>
+      <button type="button" id="consent-customize" aria-haspopup="dialog">Customize</button>
     </div>
   </div>
 </div>
 
-<div id="consent-settings" class="consent-settings" role="dialog" aria-label="Privacy settings" hidden>
-  <div class="consent-settings__inner">
-    <h2>Privacy settings</h2>
-    <p id="consent-status" role="status" aria-live="polite"></p>
-    <p>
-      You can enable optional features. If disabled, the site still works; these services just won't load.
-    </p>
-    <form>
-      <label class="consent-settings__option">
-        <input type="checkbox" id="consent-analytics">
-        Analytics (Google Analytics)
-      </label>
-      <label class="consent-settings__option">
-        <input type="checkbox" id="consent-media">
-        Embedded media (YouTube video)
-      </label>
-      <label class="consent-settings__option">
-        <input type="checkbox" id="consent-support">
-        Support widget (Zendesk)
-      </label>
-    </form>
-    <div class="consent-settings__actions">
-      <button type="button" class="btn-primary" id="consent-save">Save</button>
-      <button type="button" class="btn-secondary" id="consent-close">Close</button>
-    </div>
-    <p class="consent-settings__fineprint">
-      See Project VIC's privacy policy:
-      <a href="https://cdn.prod.website-files.com/603bd9850e8442d1efe81a47/68ddbbe394bc78131cc20399_Project_VIC_International_Privacy_Policy_01_Oct_2025.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy (PDF)</a>.
-    </p>
+<dialog id="consent-settings" aria-labelledby="settings-title">
+  <h2 id="settings-title">Privacy settings</h2>
+  <p>Choose which optional services to allow. You can change your choices at any time.</p>
+  <label><input type="checkbox" id="consent-analytics"> Analytics (Google Analytics)</label>
+  <label><input type="checkbox" id="consent-media"> Embedded media (YouTube)</label>
+  <label><input type="checkbox" id="consent-support"> Support widget (Zendesk)</label>
+  <div class="actions">
+    <button type="button" class="button" id="consent-save">Save</button>
+    <button type="button" id="consent-close">Close</button>
   </div>
-</div>
-
+  <p><a href="{{ site.privacy_policy }}">Project VIC privacy policy (PDF)</a></p>
+</dialog>
+<div id="consent-status" role="status" aria-live="polite"></div>

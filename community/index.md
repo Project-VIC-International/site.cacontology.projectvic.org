@@ -24,14 +24,14 @@ The CAC Ontology community brings together:
 - **Academic Organizations** - Advancing research and standardization
 - **Commercial Industry** - Providing technical expertise and real-world applications
 
-We understand that not all language is represented, and we actively seek concepts, documents, and data from persons and organizations worldwide to improve the CAC Ontology.
+If your organization uses language that the ontology misses, suggest the term with a public source or a fictional example. Please keep identifying information and case records out of public channels.
 
 ## Get Involved
 
 ### Join the Community
 
 - **[How to Join]({{ '/community/join' | relative_url }})** - Steps to become part of the community
-- **[Adopters]({{ '/community/adopters' | relative_url }})** - Organizations using CAC Ontology (including VICTrace and the CASE/UCO SDK)
+- **[Adopters]({{ '/community/adopters' | relative_url }})** - How Project VIC uses CAC Ontology with VICTrace and the CASE/UCO SDK
 - **[Meetings]({{ '/community/meetings' | relative_url }})** - Community meetings and events
 
 ### Ways to Contribute

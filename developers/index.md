@@ -2,127 +2,65 @@
 layout: default
 title: Developers
 permalink: /developers
+description: Run a SPARQL query on a fictional missing-child report, map timestamps with the CASE/UCO SDK and verify the results against the CAC Ontology release.
 ---
 
-# Developer Guide
+# Developers
 
-Welcome to the CAC Ontology Developer Guide. This documentation is designed for software engineers, data architects, and system integrators who are implementing the CAC Ontology in their applications and workflows.
+Can your importer tell when a child was last seen, when someone noticed the absence and when the report reached an officer? Use the same fictional report as the [investigators]({{ '/investigators' | relative_url }}) and [ontologists]({{ '/ontologists' | relative_url }}) to test the answer.
 
-## Choose your path
+## Run the timeline query
 
-- **Model with the CASE/UCO SDK**: Use typed builders in Python, C#, Java, or Rust — or the MCP server with an LLM — to produce validated CASE/UCO/CAC graphs. See [Model with AI]({{ '/developers/ai-modeling' | relative_url }}) and https://github.com/vulnmaster/CASE-UCO-SDK
-- **Model documents with AI**: Start from a document (press release, report, policy memo, court filing, tool export): `process_document_file` → route → build graph → `validate_graph`. Primary interchange is **JSON-LD**.
-- **Map existing structured data**: You already have a database, schema, or JSON model and want to map it into CAC Ontology classes/properties.
+Save the [fictional graph (Turtle)]({{ '/examples/examples_knowledge_graphs/missing-child-response.ttl' | relative_url }}) and [timeline query (SPARQL)]({{ '/examples/example_SPARQL_queries/missing-child-timeline.rq' | relative_url }}) together. Load the graph into your local RDF tool and run the query against its default graph.
 
-## CASE/UCO SDK
+If you use Python, follow the [release setup instructions](https://github.com/Project-VIC-International/CAC-Ontology/blob/v{{ site.cac_ontology.version }}/docs/validation.md) for Python 3.13 or 3.14. The locked dependencies include RDFLib. Run this in the folder with the two downloads.
 
-The [CASE/UCO SDK](https://github.com/vulnmaster/CASE-UCO-SDK) is the fastest path for developers and AI agents to model cyber-domain and CAC investigation data:
+```python
+from pathlib import Path
+from rdflib import Graph
 
-- Multi-language bindings: **Python**, **C#**, **Java**, **Rust**
-- MCP server with dozens of modeling recipes
-- Support for CASE, UCO, CAC Ontology, and SOLVE-IT
-- Graph validation and change-proposal workflows aligned with CAC Ontology v3.1.0 / CASE/UCO 1.5.0
+graph = Graph().parse("missing-child-response.ttl", format="turtle")
+query = Path("missing-child-timeline.rq").read_text(encoding="utf-8")
+rows = graph.query(query)
+print(rows.serialize(format="csv").decode("utf-8"))
+```
 
-## Adoption & Mapping
+Expect **one row** for the report and child, with four times on 1 September 2026 (UTC-04:00).
 
-Adopting the CAC Ontology involves mapping your existing data models and schemas to the semantic concepts defined in the ontology. This process ensures your data is interoperable with other systems using CAC, CASE, and UCO.
+| Event | Variable | Time |
+| --- | --- | --- |
+| Witness last saw the child | `?lastSeen` | 15:05 |
+| Someone discovered the child was missing | `?discovered` | 15:40 |
+| Officer received the report | `?received` | 16:18 |
+| Officer made the National Crime Information Center (NCIC) Missing Person File entry | `?entered` | 16:31 |
 
-### Namespaces
+Discovery to receipt took **38 minutes**. If your system reports 73 minutes, check whether it used the sighting as the start time.
 
-All CAC Ontology modules utilize a standardized namespace structure. When generating RDF data, ensure you declare the correct namespaces:
+**Test a missing link.** In a copy of the graph, remove just `mc:entryForReport ex:report ;` from `ex:entry`. Run the query again. The report still appears. Both `?entered` and `?officer` are blank because the query can no longer connect the entry to this report. Preserve those unknowns on export.
 
-**Base Namespace:** `https://cacontology.projectvic.org`
+## Map a source field
 
-| Prefix | URI | Description |
-|--------|-----|-------------|
-| `cac-core` | `https://cacontology.projectvic.org/core#` | Semantic Spine (v3.1.0) |
-| `cacontology` | `https://cacontology.projectvic.org#` | Base namespace |
-| `cacontology-core` | `https://cacontology.projectvic.org/core#` | Core investigation framework |
-| `uco-core` | `https://ontology.unifiedcyberontology.org/uco/core/` | UCO Core |
-| `case-investigation` | `https://ontology.caseontology.org/case/investigation/` | CASE Investigation |
+Project VIC supports the [CASE/UCO SDK]({{ site.cac_ontology.sdk_url }}) for building knowledge graphs in Python, C#, Java and Rust. Choose a [CAC modeling recipe]({{ '/developers/recipes' | relative_url }}) or follow the [AI-assisted workflow]({{ '/developers/ai-modeling' | relative_url }}).
 
-### Mapping Strategy
-
-1.  **Analyze Source Data**: Identify the key entities in your data (e.g., Reports, Suspects, Victims, Digital Media).
-2.  **Generate UUIDs**: Assign a unique UUID v4 to every serialized object to ensure global uniqueness and alignment with CASE/UCO standards.
-3.  **Select Ontology Classes**: Map your entities to the corresponding CAC Ontology classes. Refer to the [Entity Reference](https://cacontology.projectvic.org/entities-az.html) and the repository docs: https://github.com/Project-VIC-International/CAC-Ontology/tree/main/docs
-4.  **Map Properties**: Align your data fields with the ontology's object and data properties.
-5.  **Define Relationships**: Establish links between entities using object properties (e.g., `cacontology-core:hasSuspect`, `cacontology-core:hasVictim`).
-
-## Integration with CASE, UCO, and gUFO
-
-The CAC Ontology is designed for seamless integration with the broader cyber-investigation ecosystem.
-
--   **CASE & UCO**: CAC Ontology extends the **Cyber-investigation Analysis Standard Expression (CASE)** and **Unified Cyber Ontology (UCO)**. **v3.1.0 pins imports to CASE/UCO 1.5.0**. It inherits classes and properties from these standards, allowing you to use CAC-specific concepts alongside standard cyber-investigation structures. This ensures compatibility with tools that support CASE/UCO, including the [CASE/UCO SDK](https://github.com/vulnmaster/CASE-UCO-SDK).
--   **gUFO**: The ontology integrates the **Unified Foundational Ontology (gUFO)** (pinned to **1.0.0** in v3.1.0) to provide a rigorous metaphysical foundation. Alignment is mediated through the **Semantic Spine** (`cac-core:` namespace) and the `cacontology-bridge-gufo.ttl` bridge module, giving domain modules a single, predictable anchoring layer. This enhances temporal modeling (e.g., roles like 'Suspect' are temporal phases) and enables more robust validation and reasoning capabilities.
+1. **Identify the event.** Ask the source owner what a column such as `reported_at` means. Keep a reference to the source field and preserve its original precision and time zone.
+2. **Check the declaration.** In the [missing-child guide](https://github.com/Project-VIC-International/CAC-Ontology/blob/v{{ site.cac_ontology.version }}/docs/missing-child.md), report receipt uses `uco-action:startTime`. [Discovery time]({{ site.cac_ontology.namespace }}/prop-mcdiscoveredmissingtime.html) belongs on the report as `mc:discoveredMissingTime` and requires a time zone.
+3. **Link the records.** Keep stable identifiers for the report, child and sighting. Connect the report to its sighting with `mc:reportsLastSeenEvent`. Use the [namespace guide](https://github.com/Project-VIC-International/CAC-Ontology/blob/v{{ site.cac_ontology.version }}/docs/namespaces-and-prefixes.md) to expand each prefix.
+4. **Test the exchange.** Export JSON-LD with the SDK, load it into an empty graph and repeat the query. Compare the identifiers and all four instants with the Turtle result.
 
 ## Serialization
 
-For application and SDK adopters, prefer **JSON-LD** (the CASE/UCO SDK default). **Turtle (`.ttl`)** remains excellent for ontology modules and human-authored CAC Ontology example suites. Both are valid RDF serializations.
+Turtle (`.ttl`) and JSON-LD both represent an RDF graph. Turtle is convenient for reading [short examples]({{ '/examples' | relative_url }}), and the SDK produces JSON-LD for applications. When comparing exports, expand the identifiers and compare values, datatypes and connections. Lines and field order can change across formats.
 
-**Example Turtle Serialization:**
-
-```turtle
-@prefix cac-core: <https://cacontology.projectvic.org/core#> .
-@prefix cacontology: <https://cacontology.projectvic.org#> .
-@prefix cacontology-core: <https://cacontology.projectvic.org/core#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-# Example: Create a CAC investigation with spine-anchored classes
-:kb-f8e2c0b0-3b1a-4b9e-8c1d-9f2e3a4b5c6d a cacontology:CACInvestigation ;
-    cacontology:status "active" ;
-    cacontology:hasReport :kb-a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d .
-
-# Phases, Roles, Events inherit spine types through the class hierarchy
-:kb-c5d6e7f8-a1b2-4c3d-9e0f-1a2b3c4d5e6f a cacontology:InitialPhase ;  # inherits cac-core:Phase
-    rdfs:label "Cybertip Triage" .
-
-:kb-d7e8f9a0-b1c2-4d3e-af01-2b3c4d5e6f7a a cacontology:ReceiveCybertipAction ;  # inherits cac-core:InvestigativeAction
-    rdfs:label "Process incoming NCMEC CyberTip" .
-```
+For the underlying class structure, see [how the semantic spine connects to CASE, UCO and gUFO]({{ '/ontology' | relative_url }}).
 
 ## Validation
 
-The CAC Ontology includes a comprehensive SHACL validation system available in the `testing/` directory of the repository.
+[SDK v{{ site.cac_ontology.sdk_version }}]({{ site.cac_ontology.sdk_url }}/tree/v{{ site.cac_ontology.sdk_version }}) bundles CAC 3.1.0. This site targets CAC **{{ site.cac_ontology.version }}**, with CASE/UCO {{ site.cac_ontology.case_uco_version }} and gUFO {{ site.cac_ontology.gufo_version }}. Check any difference against the [release declarations and shapes](https://github.com/Project-VIC-International/CAC-Ontology/tree/v{{ site.cac_ontology.version }}/ontology). If a typed builder lacks a current term, use the SDK's generic graph API with the verified identifier.
 
-### Docker Validation System
+From the root of the prepared CAC Ontology checkout, run `python testing/check_undefined_terms.py my-data.ttl` on your Turtle export. Run the applicable SHACL shapes separately to test constraints. Compare the result with the [example conformance inventory](https://github.com/Project-VIC-International/CAC-Ontology/blob/v{{ site.cac_ontology.version }}/docs/example-profiles.md) before using another example as a test fixture. Some examples preserve incomplete source records.
 
-You can validate your data using the provided Docker configuration. This system runs automated checks against your RDF data using predefined SHACL shapes.
+## More examples and contributions
 
-1.  **Locate Testing Directory**: Access the [validation system](https://github.com/Project-VIC-International/CAC-Ontology/tree/main/testing) in the repository.
-2.  **Run Validation**:
-    ```bash
-    # From the repository root
-    docker compose -f testing/docker-compose.yaml up -d
-    ```
-3.  **Process**: The system will mount your ontology files and example data, validating them against the SHACL shapes defined in the ontology modules.
+Explore the [example gallery]({{ '/examples' | relative_url }}), [graph files](https://github.com/Project-VIC-International/CAC-Ontology/tree/v{{ site.cac_ontology.version }}/examples_knowledge_graphs), [SPARQL queries](https://github.com/Project-VIC-International/CAC-Ontology/tree/v{{ site.cac_ontology.version }}/example_SPARQL_queries) and [project presentation]({{ site.cac_ontology.presentation_url }}).
 
-## Examples & Resources
-
-We provide extensive resources to assist with implementation:
-
-### CASE/UCO SDK
-- SDK repository: https://github.com/vulnmaster/CASE-UCO-SDK
-- AI / MCP workflow: [Model with AI]({{ '/developers/ai-modeling' | relative_url }})
-
-### Example Knowledge Graphs
-Review the [Examples & Gallery]({{ '/examples' | relative_url }}) for curated entry points, or browse the canonical example suite in GitHub:
-
-- Example knowledge graphs (canonical): https://github.com/Project-VIC-International/CAC-Ontology/tree/main/examples_knowledge_graphs
-
-### SPARQL Queries
-Browse the canonical SPARQL suites in GitHub:
-
-- SPARQL analytics suites (canonical): https://github.com/Project-VIC-International/CAC-Ontology/tree/main/example_SPARQL_queries
-
-### Documentation
-- Repository documentation (canonical): https://github.com/Project-VIC-International/CAC-Ontology/tree/main/docs
-- Presentation: https://www.figma.com/deck/sP6RILkazvPti5xx3DVqnl
-
-## Contributing
-
-We encourage developer contributions to the ontology.
-
-1.  **Propose Changes**: If you identify a need for a new class, property, or fix, please [open an issue](https://github.com/Project-VIC-International/CAC-Ontology/issues) on our GitHub repository.
-2.  **Follow Guidelines**: Please review our [Contributing Guidelines](https://github.com/Project-VIC-International/CAC-Ontology/blob/main/CONTRIBUTING.md) before submitting pull requests or issues.
-
+If a mapping is missing, [open an issue](https://github.com/Project-VIC-International/CAC-Ontology/issues) with a synthetic example, the expected query result and the versions you tested. Review the [contribution guide](https://github.com/Project-VIC-International/CAC-Ontology/blob/main/CONTRIBUTING.md) before submitting a change.
