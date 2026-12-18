@@ -33,3 +33,7 @@ On **Analysis**, check the question and select **Ask** if it has not run. CaseLi
 Write down the question, date, filters, case identifier, source passage and what the passage leaves uncertain. Ask a colleague to reproduce the answer. If a result changes, compare the queries and the [sources included]({{ app }}/sources) before drawing conclusions about trends. The published cases represent one collection, and reporting practices vary by agency.
 
 For a fixed answer you can check offline, return to the [four-event timeline]({{ '/developers' | relative_url }}#run-the-timeline-query).
+
+## About CaseLinker
+
+CaseLinker was built independently by Mrinaal Ramachandran during his graduate studies at UMass Amherst, using the open CASE, UCO and CAC Ontology standards. CaseLinker was designed as a research system for cross-case analysis, to study how technology-facilitated exploitation unfolds and evolves across cases and time. Project VIC International has since adopted CaseLinker into its production knowledge graphs, where it supports the CAC Ontology training shown here. Source: [mrinaalr/CaseLinker](https://github.com/mrinaalr/CaseLinker)
