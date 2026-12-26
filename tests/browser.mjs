@@ -1,4 +1,4 @@
-// Run after the production Jekyll build with Node LTS and Chrome on Linux.
+// Run after the production Jekyll build with Node.js 26.15.1 LTS and Chrome on Linux.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { EventEmitter, once } from 'node:events';

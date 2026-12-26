@@ -27,7 +27,7 @@ bundle exec jekyll serve
 
 Visit [localhost:4000](http://localhost:4000/). Restart the server after changing `_config.yml`. The Markdown sources use Liquid and Kramdown, so check the built HTML as well as the source.
 
-For a production check on Linux, use a supported Node LTS with Chrome and an isolated Python 3.13 or 3.14 environment. CI tests both Python versions. Python runs the example query only. No Python service or Node runtime is deployed.
+For a production check on Linux, use Node.js 26.15.1 LTS with Chrome and an isolated Python 3.13 or 3.14 environment. CI tests both Python versions. Python runs the example query only. No Python service or Node runtime is deployed.
 
 ```sh
 bundle exec bundle-audit check --update
